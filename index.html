@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1 DOLLAR NOTHING — Digital Archive</title>
+  <title>1 DOLLAR NOTHING — Global Digital Archive</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -36,16 +36,18 @@
     .custodian-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
     .custodian-link { color: var(--accent-sage); text-decoration: none; border-bottom: 1px solid var(--accent-sage); font-size: 12px; font-family: var(--font-mono); }
     .btn-primary { width: 100%; background: var(--text-espresso); color: var(--bg-alabaster); border: none; border-radius: 999px; padding: 15px 20px; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .btn-primary:active { opacity: 0.88; }
     .metrics-card { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 20px; padding: 24px 20px; text-align: center; margin-bottom: 24px; }
-    .counter-number { font-size: 38px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-    .counter-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; margin-bottom: 20px; }
-    .country-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--border-stone); padding-top: 16px; }
-    .country-item { background: var(--bg-alabaster); border-radius: 12px; padding: 10px 6px; }
-    .country-code { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
-    .country-val { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .counter-number { font-size: 42px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .counter-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; margin-bottom: 18px; }
+    .country-leaderboard { border-top: 1px solid var(--border-stone); padding-top: 16px; text-align: left; }
+    .empty-state { font-size: 12px; color: var(--text-muted); text-align: center; padding: 10px 0; font-family: var(--font-mono); }
+    .country-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--bg-alabaster); border-radius: 10px; margin-bottom: 6px; font-size: 13px; }
+    .country-row:last-child { margin-bottom: 0; }
+    .country-val { font-family: var(--font-mono); font-size: 12px; color: var(--accent-sage); font-weight: 500; }
     .section-title { font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 12px; padding-left: 4px; }
     .tiers-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
-    .tier-card { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 16px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; width: 100%; }
+    .tier-card { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 16px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; width: 100%; font-family: inherit; color: inherit; }
     .tier-card.collector { border: 1.5px solid var(--accent-sage); background: linear-gradient(to bottom right, #FFFFFF, #F5F7F5); }
     .tier-card.archival { background: var(--text-espresso); border-color: var(--text-espresso); color: var(--bg-alabaster); }
     .tier-badge { display: inline-block; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; background: var(--accent-sage-light); color: var(--accent-sage); }
@@ -66,62 +68,35 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 27, 25, 0.55); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
     .modal-backdrop.active { display: flex; }
     .modal-sheet { background: var(--bg-alabaster); width: 100%; max-width: 460px; border-radius: 24px 24px 0 0; padding: 24px 20px 36px; max-height: 92vh; overflow-y: auto; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .close-btn { background: var(--bg-subtle); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-espresso); }
+    .tier-switcher { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+    .switch-pill { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 10px; padding: 8px 4px; font-size: 11px; font-family: var(--font-mono); text-align: center; cursor: pointer; color: var(--text-espresso); }
+    .switch-pill.selected { background: var(--text-espresso); color: var(--bg-alabaster); border-color: var(--text-espresso); font-weight: 600; }
     .input-group { margin-bottom: 14px; }
     .input-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
     .input-group input, .input-group select { width: 100%; padding: 13px 14px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-card); font-size: 15px; font-family: var(--font-sans); color: var(--text-espresso); }
-    .cert-preview-wrap { margin: 18px 0; text-align: center; }
-    canvas#certCanvas { width: 100%; max-width: 300px; height: auto; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+    .cert-preview-wrap { margin: 14px 0; text-align: center; }
+    canvas#certCanvas { width: 100%; max-width: 240px; height: auto; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
     .btn-secondary { width: 100%; background: var(--accent-sage); color: #FFFFFF; border: none; border-radius: 999px; padding: 14px 20px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 10px; }
-    footer { text-align: center; font-size: 11px; color: var(--text-muted); padding-top: 12px; border-top: 1px solid var(--border-stone); }
+    footer { text-align: center; font-size: 11px; color: var(--text-muted); padding-top: 16px; border-top: 1px solid var(--border-stone); }
+    .legal-links { margin-top: 8px; display: flex; justify-content: center; gap: 14px; }
+    .legal-links button { background: none; border: none; color: var(--text-muted); text-decoration: underline; font-size: 11px; cursor: pointer; font-family: inherit; }
+    .legal-text { font-size: 13px; color: var(--text-espresso); line-height: 1.6; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">1 Dollar Nothing</div>
-      <div class="status-pill"><span class="status-dot"></span> ARCHIVE LIVE</div>
+      <div class="status-pill"><span class="status-dot"></span> GENESIS OPEN</div>
     </header>
 
     <section class="custodian-card">
       <div class="void-emblem"></div>
-      <div class="eyebrow">Edition #0000000 — Current Custodian</div>
-      <div class="custodian-name" id="kingName">@NothingFounder</div>
-      <div class="custodian-meta">
-        Acquired for <strong id="kingPrice">$10</strong> &bull;
-        <a href="#" class="custodian-link" id="kingLink" target="_blank">Verify Profile &nearr;</a>
+      <div class="eyebrow">Edition #0000000 — Genesis Custodian</div>
+      <div class="custodian-name" id="kingName">Unclaimed</div>
+      <div class="custodian-meta" id="kingMeta">
+        Starting bid: <strong>$1</strong> &bull; Be the first custodian in history
       </div>
-      <button class="btn-primary" onclick="openAcquireModal('custodian')">
-        Acquire Custodian Rights — <span id="nextKingPrice">$11</span>
-      </button>
-    </section>
-
-    <section class="metrics-card">
-      <div class="counter-number" id="totalCounter">1,428</div>
-      <div class="counter-label">Numbered editions issued globally</div>
-      <div class="country-grid">
-        <div class="country-item">
-          <div class="country-code">🇺🇸 USA</div>
-          <div class="country-val" id="countUSA">542</div>
-        </div>
-        <div class="country-item">
-          <div class="country-code">🇵🇱 Poland</div>
-          <div class="country-val" id="countPL">419</div>
-        </div>
-        <div class="country-item">
-          <div class="country-code">🇬🇧 UK</div>
-          <div class="country-val" id="countUK">284</div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-title">Select Edition</div>
-    <section class="tiers-stack">
-      <button class="tier-card" onclick="openAcquireModal('standard')">
-        <div>
-          <div class="tier-name">Standard Edition</div>
-          <div class="tier-desc">Monochrome archival certificate &amp; ledger entry</div>
-        </div>
-        <div class="tier-price">$1</div>
-      </button>
+      <button type="button" class="btn-primary" onclick="openAcquireModal('custodian')">
