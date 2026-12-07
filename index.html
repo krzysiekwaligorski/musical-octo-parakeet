@@ -1,290 +1,659 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1 DOLLAR NOTHING — Digital Archive</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8F7F4">
+  <title>1 DOLLAR NOTHING — The Archive of Nothing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-alabaster: #F8F7F4;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F2F0EB;
-      --border-stone: #E4E2DD;
-      --border-taupe: #B5ACA0;
-      --text-espresso: #1C1B19;
-      --text-muted: #6E6B63;
-      --accent-sage: #5C6B5E;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --alabaster: #F8F7F4;
+      --white: #FFFFFF;
+      --line: #E4E2DD;
+      --taupe: #B5ACA0;
+      --espresso: #1C1B19;
+      --sage: #5C6B5E;
+      --muted: #817D76;
+      --soft: #F0EEE9;
+      --danger: #8D5148;
+      --shadow: 0 16px 50px rgba(28, 27, 25, .10);
+      --sans: "DM Sans", system-ui, sans-serif;
+      --mono: "DM Mono", monospace;
+      --serif: "Playfair Display", Georgia, serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
-    body { background-color: var(--bg-alabaster); color: var(--text-espresso); font-family: var(--font-sans); line-height: 1.45; padding: 16px 16px 96px; }
-    main { max-width: 440px; margin: 0 auto; }
 
-    .custodian-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-stone);
-      border-radius: 24px;
-      padding: 28px 20px 24px;
-      text-align: center;
-      margin-bottom: 14px;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--alabaster);
+      color: var(--espresso);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
-    .void-emblem {
-      width: 46px;
-      height: 46px;
-      margin: 0 auto 14px;
-      border: 1.5px solid var(--text-espresso);
-      border-radius: 50%;
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 3px;
+    }
+    a { color: inherit; }
+    .app {
+      width: min(100%, 440px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 20px 108px;
       position: relative;
-      display: block;
     }
-    .void-emblem::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: -6px;
-      width: 55px;
-      height: 1.5px;
-      background: var(--text-espresso);
-      transform: rotate(-45deg);
-    }
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-    .custodian-name {
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-    .custodian-meta {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-    .custodian-link {
-      color: var(--text-espresso);
-      text-decoration: underline;
-      font-size: 12px;
-    }
-    .btn-primary {
-      width: 100%;
-      background: var(--text-espresso);
-      color: var(--bg-alabaster);
-      border: none;
-      border-radius: 999px;
-      padding: 15px 20px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      display: block;
-    }
-    .btn-primary:active { opacity: 0.88; }
-
-    .metrics-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-stone);
-      border-radius: 24px;
-      padding: 24px 18px 20px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .counter-number {
-      font-size: 40px;
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-    .counter-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      margin-bottom: 18px;
-    }
-    .flags-strip {
-      display: flex;
-      justify-content: flex-start;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 14px 2px 4px;
-      border-top: 1px solid var(--border-stone);
-      -webkit-overflow-scrolling: touch;
-    }
-    .flag-stat {
+    .topbar {
+      min-height: 72px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      text-align: left;
-      flex-shrink: 0;
-      background: var(--bg-alabaster);
-      padding: 6px 10px;
-      border-radius: 12px;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
     }
-    .flag-emoji { font-size: 20px; line-height: 1; }
-    .flag-country {
-      font-size: 9.5px;
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      display: block;
-    }
-    .flag-count {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-espresso);
-      display: block;
-    }
-
-    .tiers-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 20px;
+      font-size: 11px;
+      letter-spacing: .15em;
+      font-weight: 700;
     }
-    .tier-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-stone);
-      border-radius: 18px;
-      padding: 18px 10px 14px;
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--espresso);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-size: 19px;
+      line-height: 1;
+    }
+    .live-tag {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+    .hero { padding: 30px 0 22px; }
+    .eyebrow {
+      color: var(--sage);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 10px 0 8px;
+      font-family: var(--serif);
+      font-size: clamp(31px, 9vw, 42px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+    .lede {
+      margin: 0;
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    .custodian-card {
+      padding: 19px;
+      position: relative;
+      overflow: hidden;
+    }
+    .custodian-card::after {
+      content: "∅";
+      position: absolute;
+      right: 13px;
+      top: 3px;
+      color: rgba(28, 27, 25, .045);
+      font-family: Georgia, serif;
+      font-size: 112px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .card-kicker {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .custodian-title {
+      margin: 9px 0 4px;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+    }
+    .custodian-meta {
+      min-height: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .custodian-meta a { color: var(--sage); text-decoration: underline; text-underline-offset: 3px; }
+    .custodian-bottom {
+      margin-top: 17px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bid-label {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 3px;
+    }
+    .bid-value { font-family: var(--mono); font-size: 20px; }
+    .button {
+      border: 1px solid var(--espresso);
+      border-radius: 2px;
+      background: var(--espresso);
+      color: white;
+      min-height: 42px;
+      padding: 0 15px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .18s, transform .18s;
+    }
+    .button:hover { opacity: .88; }
+    .button:active { transform: translateY(1px); }
+    .button.secondary {
+      background: transparent;
+      color: var(--espresso);
+    }
+    .button.small { min-height: 36px; padding: 0 11px; font-size: 10px; }
+    .button.full { width: 100%; }
+    .stats-card { margin-top: 12px; padding: 17px 18px 14px; }
+    .stats-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stat-number {
+      margin-top: 5px;
+      font-family: var(--serif);
+      font-size: 35px;
+      line-height: 1;
+    }
+    .demo-label {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      text-align: right;
+      line-height: 1.5;
+    }
+    .section-label {
+      margin: 24px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .section-label button {
+      border: 0;
+      background: none;
+      padding: 0;
+      color: var(--sage);
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+    .flag-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 1px 0 7px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+    .flag-chip {
+      flex: 0 0 auto;
+      min-width: 65px;
+      padding: 8px 8px 7px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--white);
       text-align: center;
       cursor: pointer;
+    }
+    .flag-chip .flag { display: block; font-size: 18px; line-height: 1.2; }
+    .flag-chip .flag-count {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 9px;
+    }
+    .flag-chip.is-top { border-color: var(--sage); }
+    .editions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .edition-card {
+      min-height: 145px;
+      padding: 12px 9px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 142px;
-      font-family: inherit;
-      color: var(--text-espresso);
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--white);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
     }
-    .tier-box:active { transform: scale(0.98); }
-    .tier-box.collector {
-      border: 1.5px solid var(--border-taupe);
-      box-shadow: inset 0 0 0 2px var(--bg-alabaster);
+    .edition-card:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(28,27,25,.06); }
+    .edition-card.collector { border: 1px solid var(--taupe); }
+    .edition-card.archival {
+      color: var(--white);
+      background: var(--espresso);
+      border-color: var(--espresso);
     }
-    .tier-box.archival {
-      background: var(--text-espresso);
-      border-color: var(--text-espresso);
-      color: var(--bg-alabaster);
-    }
-    .tier-title {
-      font-size: 13.5px;
-      font-weight: 500;
-      line-height: 1.35;
-    }
-    .tier-sub {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      margin-top: 8px;
-    }
-    .tier-box.archival .tier-sub { color: #A6A29A; }
-
-    .tab-view { display: none; }
-    .tab-view.active { display: block; }
-
-    .card-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-stone);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .panel-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
+    .edition-name { font-family: var(--serif); font-size: 15px; line-height: 1.2; }
+    .edition-price { margin-top: 8px; font-family: var(--mono); font-size: 13px; }
+    .edition-caption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .08em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 12px;
     }
-    .ledger-row {
+    .archival .edition-caption { color: #C5C1B9; }
+    .secondary-section { margin-top: 27px; }
+    .empty-state {
+      padding: 23px 17px;
+      border: 1px dashed var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .content-view { display: none; padding-top: 25px; }
+    .content-view.active { display: block; }
+    .view-title {
+      margin: 6px 0 8px;
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 500;
+    }
+    .view-copy { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .field {
+      display: grid;
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .field label {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .field input, .field select {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: white;
+      color: var(--espresso);
+      font-size: 12px;
+    }
+    .result-list, .ranking-list, .former-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    .list-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-stone);
-      font-size: 13px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: white;
+      font-size: 11px;
     }
-    .ledger-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .ledger-row:first-child { padding-top: 0; }
-    .tag {
-      font-family: var(--font-mono);
+    .list-primary { font-weight: 600; overflow-wrap: anywhere; }
+    .list-secondary { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .list-value { flex: 0 0 auto; font-family: var(--mono); font-size: 10px; }
+    .certificate-shell {
+      padding: 12px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+    .certificate-shell canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+    }
+    .view-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .view-actions .button { flex: 1; }
+    .app-footer {
+      margin-top: 34px;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 15px;
+      color: var(--muted);
       font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      margin-left: 6px;
     }
-    .tag.archival { background: var(--text-espresso); color: var(--bg-alabaster); }
-    .empty-inline { font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); }
-
+    .app-footer button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      font-size: inherit;
+    }
+    .footer-note {
+      width: 100%;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 9px;
+      line-height: 1.6;
+    }
     .bottom-nav {
       position: fixed;
+      z-index: 10;
       bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(248, 247, 244, 0.95);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border-stone);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 12px 16px 20px;
-      max-width: 440px;
-      margin: 0 auto;
-      z-index: 50;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, 440px);
+      padding: 8px 9px max(9px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--line);
+      background: rgba(248,247,244,.96);
+      backdrop-filter: blur(12px);
     }
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
+    .nav-button {
+      min-height: 48px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 4px;
       cursor: pointer;
-      padding: 6px;
+    }
+    .nav-button svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .nav-button span { font-size: 8px; }
+    .nav-button.active { color: var(--espresso); }
+    .nav-button.active span { font-weight: 700; }
+    .modal-backdrop {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: none;
+      align-items: end;
+      justify-content: center;
+      padding-top: 24px;
+      background: rgba(28,27,25,.38);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(100%, 520px);
+      max-height: min(94vh, 900px);
+      overflow-y: auto;
+      border-radius: 9px 9px 0 0;
+      background: var(--alabaster);
+      padding: 12px 18px max(22px, env(safe-area-inset-bottom));
+      box-shadow: var(--shadow);
+      animation: slideUp .22s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(24px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+    .modal-handle { width: 36px; height: 4px; margin: 0 auto 14px; background: #D4D0C9; border-radius: 9px; }
+    .modal-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .modal-head h2 { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 500; }
+    .icon-button {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      cursor: pointer;
+    }
+    .modal-subtitle { margin: 5px 0 13px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .package-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin: 13px 0;
+    }
+    .package-tab {
+      min-height: 39px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .package-tab.active { border-color: var(--espresso); color: var(--espresso); box-shadow: inset 0 -2px var(--espresso); }
+    .custodian-tab { font-size: 9px; }
+    .preview-heading {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      margin: 14px 0 7px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
-    .nav-btn.active { color: var(--text-espresso); }
-    .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 27, 25, 0.55); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
-    .modal-backdrop.active { display: flex; }
-    .modal-sheet { background: var(--bg-alabaster); width: 100%; max-width: 440px; border-radius: 24px 24px 0 0; padding: 24px 20px 36px; max-height: 92vh; overflow-y: auto; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .close-btn { background: var(--bg-subtle); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-espresso); }
-    .tier-switcher { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
-    .switch-pill { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 10px; padding: 8px 4px; font-size: 11px; font-family: var(--font-mono); text-align: center; cursor: pointer; color: var(--text-espresso); }
-    .switch-pill.selected { background: var(--text-espresso); color: var(--bg-alabaster); border-color: var(--text-espresso); font-weight: 600; }
-
-    .field-label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; margin-top: 12px; }
-    .field-input { width: 100%; padding: 13px 14px; border: 1px solid var(--border-taupe); border-radius: 12px; background: var(--bg-card); font-size: 15px; font-family: var(--font-sans); color: var(--text-espresso); display: block; }
-    .cert-preview-wrap { margin: 12px 0; text-align: center; }
-    canvas#certCanvas { width: 100%; max-width: 220px; height: auto; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
-    .btn-secondary { width: 100%; background: var(--accent-sage); color: #FFFFFF; border: none; border-radius: 999px; padding: 14px 20px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 10px; display: block; }
-    .legal-links { text-align: center; margin-top: 12px; }
-    .legal-links button { background: none; border: none; color: var(--text-muted); text-decoration: underline; font-size: 11px; margin: 0 6px; cursor: pointer; }
+    .preview-heading span:last-child { color: var(--sage); }
+    .modal-canvas-wrap {
+      width: min(100%, 280px);
+      margin: 0 auto 10px;
+      padding: 7px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+    .modal-canvas-wrap canvas { display: block; width: 100%; height: auto; }
+    .modal-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+    .modal-fields .field { margin: 8px 0; }
+    .modal-fields .field.full-field { grid-column: 1 / -1; }
+    .checkout-note {
+      margin: 10px 0;
+      padding: 9px 10px;
+      border-left: 2px solid var(--taupe);
+      background: white;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .modal .pay-button { width: 100%; margin-top: 4px; }
+    .legal-copy { color: #57534D; font-size: 12px; line-height: 1.7; white-space: pre-line; }
+    .toast {
+      position: fixed;
+      z-index: 50;
+      bottom: 82px;
+      left: 50%;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      transform: translate(-50%, 12px);
+      padding: 11px 15px;
+      border-radius: 3px;
+      background: var(--espresso);
+      color: white;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (min-width: 700px) {
+      .modal-backdrop { align-items: center; }
+      .modal { border-radius: 8px; }
+    }
+    @media (max-width: 360px) {
+      .app { padding-right: 14px; padding-left: 14px; }
+      .edition-card { padding-right: 7px; padding-left: 7px; }
+      .edition-name { font-size: 13px; }
+      .custodian-bottom { align-items: stretch; flex-direction: column; }
+      .custodian-bottom .button { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <section id="view-home" class="tab-view active">
-      <article class="custodian-card">
-        <span class="void-emblem"></span>
-        <span class="eyebrow">Edition #0000000 — Current Custodian</span>
-        <h1 class="custodian-name" id="kingName">Unclaimed</h1>
-        <p class="custodian-meta" id="kingMeta">Starting bid: $1</p>
-        <button type="button" class="btn-primary" onclick="openAcquireModal('custodian')">
-          Acquire Custodian Rights — <span id="nextKingPrice">$1</span>
-        </button>
-      </article>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">∅</span><span>1 DOLLAR NOTHING</span></div>
+      <div class="live-tag"><span class="live-dot"></span><span>Local demo</span></div>
+    </header>
 
+    <main>
+      <section id="homeView" class="content-view active" aria-label="Home">
+        <div class="hero">
+          <div class="eyebrow">A study in ownership</div>
+          <h1>The archive of<br>absolute nothing.</h1>
+          <p class="lede">A conceptual digital archive. Acquire a certificate for nothing, and leave a record of the gesture.</p>
+        </div>
+
+        <section class="card custodian-card">
+          <div class="card-kicker">Edition #0000000 · Current Custodian</div>
+          <h2 class="custodian-title" id="custodianName">Unclaimed</h2>
+          <div class="custodian-meta" id="custodianInfo">No custodian yet. The title is waiting.</div>
+          <div class="custodian-bottom">
+            <div><span class="bid-label" id="bidLabel">Starting bid</span><span class="bid-value" id="bidValue">$1</span></div>
+            <button class="button" id="custodianBuyButton" type="button">Acquire Custodian Rights — $1</button>
+          </div>
+        </section>
+
+        <section class="card stats-card" aria-label="Archive statistics">
+          <div class="stats-top">
+            <div>
+              <div class="card-kicker">Total editions issued</div>
+              <div class="stat-number" id="globalCount">0</div>
+            </div>
+            <div class="demo-label">COUNTS SAVED<br>IN THIS BROWSER</div>
+          </div>
+        </section>
+
+        <div class="section-label"><span>Countries · top by editions</span><button type="button" data-view="rankingsView">Full ranking →</button></div>
+        <div id="flagStrip" class="flag-strip" aria-label="Country edition counts"></div>
+
+        <div class="section-label"><span>Choose an edition</span><span>01—03</span></div>
+        <section class="editions-grid" aria-label="Editions">
+          <button class="edition-card" type="button" data-buy="standard">
+            <span><span class="edition-name">Standard<br>Edition</span><span class="edition-price">$1</span></span>
+            <span class="edition-caption">Archive</span>
+          </button>
+          <button class="edition-card collector" type="button" data-buy="collector">
+            <span><span class="edition-name">Collector<br>Edition</span><span class="edition-price">$3</span></span>
+            <span class="edition-caption">Most Acquired</span>
+          </button>
+          <button class="edition-card archival" type="button" data-buy="archival">
+            <span><span class="edition-name">Archival<br>Edition</span><span class="edition-price">$5</span></span>
+            <span class="edition-caption">Pinned</span>
+          </button>
+        </section>
+
+        <section class="secondary-section">
+          <div class="section-label"><span>From the ledger</span><button type="button" data-view="searchView">Search →</button></div>
+          <div id="recentLedger"></div>
+        </section>
+
+        <footer class="app-footer">
+          <button type="button" data-legal="terms">Terms of Service</button>
+          <button type="button" data-legal="privacy">Privacy Policy</button>
+          <button type="button" data-legal="refund">Refund Policy</button>
+          <div class="footer-note">Conceptual art project. No physical goods are sold. Demo purchases are not real payments.</div>
+        </footer>
+      </section>
+
+      <section id="searchView" class="content-view" aria-label="Search ledger">
+        <div class="eyebrow">Public record</div>
+        <h2 class="view-title">Search the ledger</h2>
+        <p class="view-copy">Look up an edition by handle or edition number.</p>
+        <div class="field">
+          <label for="ledgerSearch">Handle or edition number</label>
+          <input id="ledgerSearch" type="search" placeholder="@handle or #0000001" autocomplete="off">
+        </div>
+        <div id="searchResults" class="result-list"></div>
+      </section>
+
+      <section id="rankingsView" class="content-view" aria-label="Rankings and former custodians">
+        <div class="eyebrow">A geography of nothing</div>
+        <h2 class="view-title">Country ranking</h2>
+        <p class="view-copy">Every ISO 3166-1 country and territory begins at zero. Demo counts update only in this browser.</p>
+        <div id="countryRanking" class="ranking-list"></div>
+        <div class="secondary-section">
+          <div class="section-label"><span>Former Custodians of #0000000</span><span id="formerCount">0</span></div>
+          <div id="formerCustodians" class="former-list"></div>
+        </div>
+      </section>
+
+      <section id="certificateView" class="content-view" aria-label="My certificate">
+        <div class="eyebrow">Your archive record</div>
+        <h2 class="view-title">My certificate</h2>
+        <p class="view-copy">Your most recently generated certificate is saved in this browser.</p>
+        <div id="myCertificate"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-button active" type="button" data-view="homeView" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
+    </button>
+    <button class="nav-button" type="button" data-view="searchView" aria-label="Search ledger">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Search</span>
+    </button>
+    <button class="nav-button" type="button" data-view="rankingsView" aria-label="Rankings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7M2 21h20"/></svg><span>Rankings</span>
+    </button>
+    <button class="nav-button" id="quickBuyButton" type="button" aria-label="Quick purchase">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L21 9H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Acquire</span>
+    </button>
+    <button class="nav-button" type="button" data-view="certificateView" aria-label="My certificate">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 8h6M9 11h6"/></svg><span>Certificate</span>
+    </button>
+  </nav>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="presentation">
+    <section class="modal" role="dialog"
