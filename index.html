@@ -22,7 +22,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
     body { background-color: var(--bg-alabaster); color: var(--text-espresso); font-family: var(--font-sans); line-height: 1.45; padding: 16px 16px 96px; }
-    .container { max-width: 440px; margin: 0 auto; }
+    main { max-width: 440px; margin: 0 auto; }
 
     .custodian-card {
       background: var(--bg-card);
@@ -39,6 +39,7 @@
       border: 1.5px solid var(--text-espresso);
       border-radius: 50%;
       position: relative;
+      display: block;
     }
     .void-emblem::after {
       content: "";
@@ -57,6 +58,7 @@
       text-transform: uppercase;
       color: var(--text-muted);
       margin-bottom: 8px;
+      display: block;
     }
     .custodian-name {
       font-size: 28px;
@@ -84,6 +86,7 @@
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
+      display: block;
     }
     .btn-primary:active { opacity: 0.88; }
 
@@ -111,9 +114,9 @@
     .flags-strip {
       display: flex;
       justify-content: flex-start;
-      gap: 14px;
+      gap: 10px;
       overflow-x: auto;
-      padding: 14px 4px 4px;
+      padding: 14px 2px 4px;
       border-top: 1px solid var(--border-stone);
       -webkit-overflow-scrolling: touch;
     }
@@ -134,16 +137,13 @@
       text-transform: uppercase;
       color: var(--text-muted);
       letter-spacing: 0.04em;
+      display: block;
     }
     .flag-count {
       font-size: 13px;
       font-weight: 600;
       color: var(--text-espresso);
-    }
-    .empty-inline {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
+      display: block;
     }
 
     .tiers-grid {
@@ -226,13 +226,14 @@
       margin-left: 6px;
     }
     .tag.archival { background: var(--text-espresso); color: var(--bg-alabaster); }
+    .empty-inline { font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); }
 
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(248, 247, 244, 0.94);
+      background: rgba(248, 247, 244, 0.95);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border-stone);
       display: flex;
@@ -264,28 +265,24 @@
     .tier-switcher { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
     .switch-pill { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 10px; padding: 8px 4px; font-size: 11px; font-family: var(--font-mono); text-align: center; cursor: pointer; color: var(--text-espresso); }
     .switch-pill.selected { background: var(--text-espresso); color: var(--bg-alabaster); border-color: var(--text-espresso); font-weight: 600; }
-    .input-group { margin-bottom: 14px; }
-    .input-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-    .input-group input, .input-group select { width: 100%; padding: 13px 14px; border: 1px solid var(--border-taupe); border-radius: 12px; background: var(--bg-card); font-size: 15px; font-family: var(--font-sans); color: var(--text-espresso); }
-    .cert-preview-wrap { margin: 14px 0; text-align: center; }
-    canvas#certCanvas { width: 100%; max-width: 230px; height: auto; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
-    .btn-secondary { width: 100%; background: var(--accent-sage); color: #FFFFFF; border: none; border-radius: 999px; padding: 14px 20px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 10px; }
+
+    label.field-label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; margin-top: 12px; }
+    input.field-input, select.field-input { width: 100%; padding: 13px 14px; border: 1px solid var(--border-taupe); border-radius: 12px; background: var(--bg-card); font-size: 15px; font-family: var(--font-sans); color: var(--text-espresso); display: block; }
+    .cert-preview-wrap { margin: 12px 0; text-align: center; }
+    canvas#certCanvas { width: 100%; max-width: 220px; height: auto; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .btn-secondary { width: 100%; background: var(--accent-sage); color: #FFFFFF; border: none; border-radius: 999px; padding: 14px 20px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 10px; display: block; }
     .legal-links { text-align: center; margin-top: 12px; }
     .legal-links button { background: none; border: none; color: var(--text-muted); text-decoration: underline; font-size: 11px; margin: 0 6px; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div class="container">
-
-    <div id="view-home" class="tab-view active">
-      <section class="custodian-card">
-        <div class="void-emblem"></div>
-        <div class="eyebrow">Edition #0000000 — Current Custodian</div>
-        <div class="custodian-name" id="kingName">Unclaimed</div>
-        <div class="custodian-meta" id="kingMeta">Starting bid: $1</div>
+  <main>
+    <section id="view-home" class="tab-view active">
+      <article class="custodian-card">
+        <span class="void-emblem"></span>
+        <span class="eyebrow">Edition #0000000 — Current Custodian</span>
+        <h1 class="custodian-name" id="kingName">Unclaimed</h1>
+        <p class="custodian-meta" id="kingMeta">Starting bid: $1</p>
         <button type="button" class="btn-primary" onclick="openAcquireModal('custodian')">
           Acquire Custodian Rights — <span id="nextKingPrice">$1</span>
         </button>
-      </section>
-
-      <section class="metrics-card">
