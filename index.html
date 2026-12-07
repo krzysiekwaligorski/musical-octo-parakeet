@@ -23,44 +23,239 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
     body { background-color: var(--bg-alabaster); color: var(--text-espresso); font-family: var(--font-sans); line-height: 1.45; padding: 16px 16px 96px; }
     .container { max-width: 440px; margin: 0 auto; }
-    .custodian-card { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 24px; padding: 28px 20px 24px; text-align: center; margin-bottom: 14px; }
-    .void-emblem { width: 46px; height: 46px; margin: 0 auto 14px; border: 1.5px solid var(--text-espresso); border-radius: 50%; position: relative; }
-    .void-emblem::after { content: ""; position: absolute; top: 50%; left: -6px; width: 55px; height: 1.5px; background: var(--text-espresso); transform: rotate(-45deg); }
-    .eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
-    .custodian-name { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
-    .custodian-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
-    .custodian-link { color: var(--text-espresso); text-decoration: underline; font-size: 12px; }
-    .btn-primary { width: 100%; background: var(--text-espresso); color: var(--bg-alabaster); border: none; border-radius: 999px; padding: 15px 20px; font-size: 14px; font-weight: 500; cursor: pointer; }
+
+    .custodian-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: 24px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .void-emblem {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 14px;
+      border: 1.5px solid var(--text-espresso);
+      border-radius: 50%;
+      position: relative;
+    }
+    .void-emblem::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -6px;
+      width: 55px;
+      height: 1.5px;
+      background: var(--text-espresso);
+      transform: rotate(-45deg);
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .custodian-name {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .custodian-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .custodian-link {
+      color: var(--text-espresso);
+      text-decoration: underline;
+      font-size: 12px;
+    }
+    .btn-primary {
+      width: 100%;
+      background: var(--text-espresso);
+      color: var(--bg-alabaster);
+      border: none;
+      border-radius: 999px;
+      padding: 15px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
     .btn-primary:active { opacity: 0.88; }
-    .metrics-card { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 24px; padding: 24px 18px 20px; text-align: center; margin-bottom: 14px; }
-    .counter-number { font-size: 40px; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-    .counter-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; margin-bottom: 18px; }
-    .flags-strip { display: flex; justify-content: center; gap: 16px; overflow-x: auto; padding-top: 14px; border-top: 1px solid var(--border-stone); }
-    .flag-stat { display: flex; align-items: center; gap: 8px; text-align: left; flex-shrink: 0; }
-    .flag-emoji { font-size: 22px; line-height: 1; }
-    .flag-country { font-size: 9.5px; font-family: var(--font-mono); text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; }
-    .flag-count { font-size: 14px; font-weight: 500; color: var(--text-espresso); }
-    .empty-inline { font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); }
-    .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-    .tier-box { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 18px; padding: 18px 10px 14px; text-align: center; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 142px; font-family: inherit; color: var(--text-espresso); }
-    .tier-box.collector { border: 1.5px solid var(--border-taupe); box-shadow: inset 0 0 0 2px var(--bg-alabaster); }
-    .tier-box.archival { background: var(--text-espresso); border-color: var(--text-espresso); color: var(--bg-alabaster); }
-    .tier-title { font-size: 13.5px; font-weight: 500; line-height: 1.35; }
-    .tier-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 8px; }
+
+    .metrics-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: 24px;
+      padding: 24px 18px 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .counter-number {
+      font-size: 40px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .counter-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+    .flags-strip {
+      display: flex;
+      justify-content: flex-start;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 14px 4px 4px;
+      border-top: 1px solid var(--border-stone);
+      -webkit-overflow-scrolling: touch;
+    }
+    .flag-stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      flex-shrink: 0;
+      background: var(--bg-alabaster);
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+    .flag-emoji { font-size: 20px; line-height: 1; }
+    .flag-country {
+      font-size: 9.5px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .flag-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-espresso);
+    }
+    .empty-inline {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tier-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: 18px;
+      padding: 18px 10px 14px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 142px;
+      font-family: inherit;
+      color: var(--text-espresso);
+    }
+    .tier-box:active { transform: scale(0.98); }
+    .tier-box.collector {
+      border: 1.5px solid var(--border-taupe);
+      box-shadow: inset 0 0 0 2px var(--bg-alabaster);
+    }
+    .tier-box.archival {
+      background: var(--text-espresso);
+      border-color: var(--text-espresso);
+      color: var(--bg-alabaster);
+    }
+    .tier-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .tier-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
     .tier-box.archival .tier-sub { color: #A6A29A; }
+
     .tab-view { display: none; }
     .tab-view.active { display: block; }
-    .card-panel { background: var(--bg-card); border: 1px solid var(--border-stone); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
-    .panel-title { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 12px; }
-    .ledger-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-stone); font-size: 13px; }
+
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-stone);
+      font-size: 13px;
+    }
     .ledger-row:last-child { border-bottom: none; padding-bottom: 0; }
     .ledger-row:first-child { padding-top: 0; }
-    .tag { font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 4px; background: var(--bg-subtle); color: var(--text-muted); margin-left: 6px; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
     .tag.archival { background: var(--text-espresso); color: var(--bg-alabaster); }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(248, 247, 244, 0.94); backdrop-filter: blur(10px); border-top: 1px solid var(--border-stone); display: flex; justify-content: space-around; align-items: center; padding: 12px 16px 20px; max-width: 440px; margin: 0 auto; z-index: 50; }
-    .nav-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 6px; display: flex; align-items: center; justify-content: center; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(248, 247, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-stone);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 12px 16px 20px;
+      max-width: 440px;
+      margin: 0 auto;
+      z-index: 50;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .nav-btn.active { color: var(--text-espresso); }
     .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+
     .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 27, 25, 0.55); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
     .modal-backdrop.active { display: flex; }
     .modal-sheet { background: var(--bg-alabaster); width: 100%; max-width: 440px; border-radius: 24px 24px 0 0; padding: 24px 20px 36px; max-height: 92vh; overflow-y: auto; }
@@ -81,6 +276,7 @@
 </head>
 <body>
   <div class="container">
+
     <div id="view-home" class="tab-view active">
       <section class="custodian-card">
         <div class="void-emblem"></div>
@@ -93,27 +289,3 @@
       </section>
 
       <section class="metrics-card">
-        <div class="counter-number" id="totalCounter">0</div>
-        <div class="counter-label">editions issued</div>
-        <div class="flags-strip" id="flagsStrip">
-          <div class="empty-inline">0 countries represented yet</div>
-        </div>
-      </section>
-
-      <section class="tiers-grid">
-        <button type="button" class="tier-box" onclick="openAcquireModal('standard')">
-          <div class="tier-title">Standard<br>Edition —<br>$1</div>
-          <div class="tier-sub">Archive</div>
-        </button>
-        <button type="button" class="tier-box collector" onclick="openAcquireModal('collector')">
-          <div class="tier-title">Collector<br>Edition —<br>$3</div>
-          <div class="tier-sub">Most Acquired</div>
-        </button>
-        <button type="button" class="tier-box archival" onclick="openAcquireModal('archival')">
-          <div class="tier-title">Archival<br>Edition —<br>$5</div>
-          <div class="tier-sub">Pinned</div>
-        </button>
-      </section>
-
-      <div class="legal-links">
-        <button type="button" onclick="openLegalModal('terms')">Terms</button>
