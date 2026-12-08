@@ -1,101 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>1 DOLLAR NOTHING</title>
-<meta name="description" content="1 DOLLAR NOTHING — a global digital art registry.">
-<style>
-:root{--bg:#F8F7F4;--card:#FFFFFF;--line:#E4E2DD;--collector:#B5ACA0;--espresso:#1C1B19;--sage:#5C6B5E;--muted:#7A776F}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--espresso);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;display:flex;justify-content:center}
-#app{width:100%;max-width:440px;min-height:100vh;position:relative;padding:0 16px 110px}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,select{font-family:inherit}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 0 14px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand .sym{font-size:26px;line-height:1;font-weight:300}
-.brand .name{font-size:11px;letter-spacing:.22em;font-weight:600;text-transform:uppercase}
-.langs{display:flex;gap:1px;font-size:11px;letter-spacing:.06em;align-items:center}
-.langs button{padding:5px 5px;color:var(--muted);font-weight:500;border-radius:6px;font-size:11px}
-.langs button.active{color:var(--espresso);font-weight:700;background:#ECEAE4}
-.hero{padding:10px 0 20px}
-.hero h1{font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
-.hero p{margin-top:10px;font-size:15px;line-height:1.45;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}
-.eyebrow{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.custodian{text-align:center;padding:26px 20px}
-.custodian .big{font-size:64px;font-weight:200;line-height:1;margin:10px 0 4px}
-.custodian .ed{font-size:13px;letter-spacing:.14em;font-weight:600;margin-top:2px}
-.custodian .holder{margin-top:14px;font-size:20px;font-weight:600;min-height:28px}
-.custodian .holder .flag{font-size:22px;margin-right:6px}
-.custodian .link{display:inline-block;margin-top:4px;font-size:13px;color:var(--sage);word-break:break-all}
-.custodian .price{margin-top:14px;font-size:13px;color:var(--muted)}
-.btn{display:block;width:100%;background:var(--espresso);color:#fff;border-radius:14px;padding:15px 18px;font-size:15px;font-weight:600;transition:transform .12s,opacity .12s;text-align:center}
-.btn:active{transform:scale(.98);opacity:.9}
-.btn.sage{background:var(--sage)}
-.btn.ghost{background:transparent;color:var(--espresso);border:1px solid var(--line)}
-.btn[disabled]{opacity:.4;pointer-events:none}
-.custodian .btn{margin-top:16px}
-.counter{text-align:center}
-.counter .num{font-size:52px;font-weight:700;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-.counter .sub{font-size:13px;color:var(--muted)}
-.flags{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 4px;margin-top:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.flags::-webkit-scrollbar{display:none}
-.flagchip{flex:0 0 auto;min-width:58px;text-align:center;padding:8px 6px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-.flagchip .f{font-size:24px;line-height:1.1}
-.flagchip .c{font-size:11px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
-.flagchip.on{border-color:var(--sage)}
-.flagchip.on .c{color:var(--sage)}
-.sectiontitle{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:22px 2px 10px}
-.editions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ed-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 6px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:178px;transition:transform .12s;width:100%}
-.ed-card:active{transform:scale(.97)}
-.ed-card .sym{font-size:30px;font-weight:300;line-height:1}
-.ed-card .t{font-size:11px;font-weight:700;line-height:1.2}
-.ed-card .p{font-size:20px;font-weight:700;margin-top:auto}
-.ed-card .badge{font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:3px 6px;border-radius:99px;background:#ECEAE4;color:var(--muted)}
-.ed-card.collector{border-color:var(--collector);border-width:1.5px}
-.ed-card.collector .badge{background:var(--collector);color:#fff}
-.ed-card.archival{background:var(--espresso);color:#fff;border-color:var(--espresso)}
-.ed-card.archival .badge{background:#3a3834;color:#e8e5de}
-.footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
-.footer .links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
-.footer .links button{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-.footer .copy{margin-top:12px;font-size:11px;color:var(--muted);line-height:1.5}
-.view{display:none}
-.view.active{display:block}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:rgba(248,247,244,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:50}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);padding:4px 6px;min-width:56px;font-weight:500}
-.nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.nav button.active{color:var(--espresso);font-weight:700}
-.search{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:15px;outline:none;margin-bottom:12px}
-.search:focus{border-color:var(--sage)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.row:last-child{border-bottom:none}
-.row .l{display:flex;align-items:center;gap:10px;min-width:0}
-.row .l .f{font-size:22px}
-.row .l .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
-.row .l .s{font-size:12px;color:var(--muted)}
-.row .r{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.empty{padding:22px 0;text-align:center;color:var(--muted);font-size:14px}
-.tabs{display:flex;gap:6px;background:#ECEAE4;border-radius:12px;padding:4px;margin-bottom:14px}
-.tabs button{flex:1;padding:9px 6px;font-size:12.5px;font-weight:600;border-radius:9px;color:var(--muted)}
-.tabs button.active{background:#fff;color:var(--espresso);box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.overlay{position:fixed;inset:0;background:rgba(28,27,25,.5);display:none;align-items:flex-end;justify-content:center;z-index:100}
-.overlay.open{display:flex}
-.sheet{background:var(--bg);width:100%;max-width:440px;max-height:94vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));animation:up .28s ease}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.sheet .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.sheet .head h3{font-size:17px;font-weight:700}
-.close{width:32px;height:32px;border-radius:50%;background:#ECEAE4;font-size:16px;line-height:32px;text-align:center}
-.pkg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#ECEAE4;border-radius:12px;padding:4px;margin-bottom:14px}
-.pkg button{padding:9px 2px;font-size:11.5px;font-weight:700;border-radius:9px;color:var(--muted);line-height:1.2}
-.pkg button.active{background:var(--espresso);color:#fff}
-.canvaswrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:14px}
-.canvaswrap canvas{width:100%;height:auto;display:block;border-radius:10px}
-.field{margin-bottom:10px}
-.field label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
-.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;outline:none;color:var(--espresso)}
-.field input:focus,.field select:
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>1 DOLLAR NOTHING — Digital Archive</title>
+  <style>
+    :root { --bg: #F8F7F4; --card: #FFFFFF; --line: #E4E2DD; --taupe: #B5ACA0; --espresso: #1C1B19; --sage: #5C6B5E; --muted: #6E6B63; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--espresso); font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 16px 16px 96px; display: flex; justify-content: center; }
+    main { width: 100%; max-width: 440px; }
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 16px; }
+    .brand { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; }
+    .langs button { background: none; border: none; font-size: 11px; padding: 4px 6px; color: var(--muted); border-radius: 6px; cursor: pointer; }
+    .langs button.active { background: #EAE7E0; color: var(--espresso); font-weight: 700; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px 18px; margin-bottom: 12px; text-align: center; }
+    .void { width: 42px; height: 42px; border: 1.5px solid var(--espresso); border-radius: 50%; margin: 0 auto 12px; position: relative; }
+    .void::after { content: ""; position: absolute; top: 50%; left: -5px; width: 50px; height: 1.5px; background: var(--espresso); transform: rotate(-45deg); }
+    .eyebrow { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+    .k-name { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    .k-meta { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .btn { width: 100%; background: var(--espresso); color: #FFF; border: none; border-radius: 999px; padding: 15px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .c-num { font-size: 44px; font-weight: 700; line-height: 1; }
+    .c-sub { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
+    .flags { display: flex; gap: 8px; overflow-x: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+    .f-chip { flex-shrink: 0; background: var(--bg); padding: 6px 10px; border-radius: 12px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .t-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 130px; }
+    .t-box.col { border: 1.5px solid var(--taupe); }
+    .t-box.arc { background: var(--espresso); color: #FFF; border-color: var(--espresso); }
+    .t-title { font-size: 13px; font-weight: 600; line-height: 1.3; }
+    .t-sub { font-size: 10px; color: var(--muted); margin-top: 8px; }
+    .t-box.arc .t-sub { color: #A6A29A; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(248,247,244,0.95); border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding: 12px 10px 20px; max-width: 440px; margin: 0 auto; z-index: 40; }
+    .nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .nav button.active { color: var(--espresso); }
+    .view { display: none; } .view.active { display: block; }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; text-align: left; }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: flex-end; justify-content: center; z-index: 99; }
+    .overlay.open { display: flex; }
+    .sheet { background: var(--bg); width: 100%; max-width: 440px; border-radius: 24px 24px 0 0; padding: 20px 16px 32px; max-height: 90vh; overflow-y: auto; }
+    .inp { width: 100%; padding: 12px; border: 1px solid var(--taupe); border-radius: 12px; margin: 6px 0 12px; font-size: 15px; background: #FFF; }
+    canvas { width: 100%; max-width: 210px; border-radius: 8px; margin: 8px auto; display: block; }
+    .legal { text-align: center; font-size: 11px; color: var(--muted); margin-top: 10px; }
+    .legal button { background: none; border: none; text-decoration: underline; color: var(--muted); margin: 0 6px; font-size: 11px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <span class="brand">1 DOLLAR NOTHING</span>
+      <nav class="langs" id="langBar"></nav>
+    </header>
+
+    <section id="v-home" class="view active">
+      <article class="card">
+        <span class="void"></span>
+        <span class="eyebrow" id="t-eyebrow">Edition #0000000 — Current Custodian</span>
+        <h1 class="k-name" id="kName">Unclaimed</h1>
+        <p class="k-meta" id="kMeta">Starting bid: $1</p>
+        <button type="button" class="btn" id="btnKing">Acquire Custodian Rights — $1</button>
+      </article>
+
+      <article class="card">
+        <p class="c-num" id="totalNum">0</p>
+        <p class="c-sub" id="t-sub">editions issued globally</p>
+        <section class="flags" id="flagStrip"></section>
+      </article>
+
+      <section class="grid3">
+        <button type="button" class="t-box" id="btnStd">
+          <span class="t-title">Standard<br>Edition —<br>$1</span>
+          <span class="t-sub">Archive</span>
+        </button>
+        <button type="button" class="t-box col" id="btnCol">
+          <span class="t-title">Collector<br>Edition —<br>$3</span>
+          <span class="t-sub">Most Acquired</span>
+        </button>
+        <button type="button" class="t-box arc" id="btnArc">
+          <span class="t-title">Archival<br>Edition —<br>$5</span>
+          <span class="t-sub">Pinned</span>
+        </button>
+      </section>
+
+      <footer class="legal">
+        <button type="button" id="bTerms">Terms</button>
+        <button type="button" id="bPriv">Privacy</button>
+        <button type="button" id="bRef">Refunds</button>
+      </footer>
+    </section>
+
+    <section id="v-search" class="view">
+      <article class="card" id="searchBox"></article>
+      <article class="card" id="ledgerBox"><p style="font-size:12px;color:#6E6B63;">No editions issued yet.</p></article>
+    </section>
+
+    <section id="v-ranks" class="view">
+      <article class="card">
+        <span class="eyebrow">Former Custodians of #0000000</span>
+        <section id="formerBox"><p style="font-size:12px;color:#6E6B63;">No former custodians yet.</p></section>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Global Country Ranking</span>
+        <section id="rankBox"></section>
+      </article>
+    </section>
+
+    <section id="v-cert" class="view">
+      <article class="card" id="myCertBox"><p style="font-size:12px;color:#6E6B63;">No certificate issued yet.</p></article>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button type="button" class="active" id="n-home">Home</button>
+    <button type="button" id="n-search">Search</button>
+    <button type="button" id="n-ranks">Rankings</button>
+    <button type="button" id="n-buy">Acquire</button>
+    <button type="button" id="n-cert">Certificate</button>
+  </nav>
+
+  <section id="modalHost"></section>
+
+  <script>
+    const PAYMENT_LINKS = { standard: "", collector: "", archival: "", custodian: "" };
+    const SITE_DOMAIN = "1DOLLARNOTHING.COM";
+
+    const I18N = {
+      en: { eyebrow: "Edition #0000000 — Current Custodian", unclaimed: "Unclaimed", bid: "Starting bid: $1", claim: "Acquire Custodian Rights", sub: "editions issued globally" },
+      pl: { eyebrow: "Edycja #0000000 — Obecny Kustosz", unclaimed: "Nieobsadzona", bid: "Cena wywoławcza: $1", claim: "Przejmij Tytuł Kustosza", sub: "wydanych edycji na świecie" },
+      es: { eyebrow: "Edición #0000000 — Custodio Actual", unclaimed: "Sin reclamar", bid: "Oferta inicial: $1", claim: "Adquirir Derechos", sub: "ediciones emitidas" },
+      de: { eyebrow: "Edition #0000000 — Aktueller Kurator", unclaimed: "Unbesetzt", bid: "Startgebot: $1", claim: "Kurator-Rechte Erwerben", sub: "ausgestellte Editionen" },
+      fr: { eyebrow: "Édition #0000000 — Conservateur Actuel", unclaimed: "Non réclamé", bid: "Offre de départ : $1", claim: "Acquérir les Droits", sub: "éditions émises" }
+    };
+
+    const CODES = ["PL","US","GB","DE","FR","CA","AU","JP","KR","BR","ES","IT","NL","SE","NO","CH","UA","IN","MX","AR","TR","AE","SG","ZA"];
+    const flagOf = c => c.replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0)));
+    const dn = typeof Intl !== "undefined" && Intl.DisplayNames ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+    const COUNTRIES = CODES.map(c => ({ code: c, flag: flagOf(c), name: dn ? dn.of(c) : c }));
+
+    let st = { lang: "en", total: 0, king: null, kingFlag: "", kingPrice: 0, kingUrl: "", tier: "standard", former: [], counts: {}, entries: [] };
+    COUNTRIES.forEach(c => st.counts[c.code] = 0);
+
+    function setLang(l) {
+      st.lang = I18N[l] ? l : "en";
+      const t = I18N[st.lang];
+      document.querySelectorAll("#langBar button").forEach(b => b.classList.toggle("active", b.dataset.l === st.lang));
+      document.getElementById("t-eyebrow").textContent = t.eyebrow;
+      if (!st.king) {
+        document.getElementById("kName").textContent = t.unclaimed;
+        document.getElementById("kMeta").textContent = t.bid;
+      }
+      document.getElementById("btnKing").textContent = `${t.claim} — $${st.kingPrice + 1}`;
+      document.getElementById("t-sub").textContent = t.sub;
+    }
+
+    function renderCountries() {
+      const sorted = [...COUNTRIES].sort((a, b) => (st.counts[b.code] - st.counts[a.code]) || a.name.localeCompare(b.name));
+      document.getElementById("flagStrip").innerHTML = sorted.map(c => `<span class="f-chip">${c.flag} ${c.code} ${st.counts[c.code]}</span>`).join("");
+      document.getElementById("rankBox").innerHTML = sorted.map((c, i) => `<p class="row"><span>#${i + 1} ${c.flag} ${c.name}</span><strong>${st.counts[c.code]}</strong></p>`).join("");
+    }
+
+    function drawCert(handle, tier, num) {
+      const cv = document.getElementById("certCanvas");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      const pal = {
+        standard: { bg: "#F8F7F4", fg: "#1C1B19", ac: "#6E6B63", lbl: "STANDARD EDITION" },
+        collector: { bg: "#F4F6F4", fg: "#1C1B19", ac: "#5C6B5E", lbl: "COLLECTOR EDITION" },
+        archival: { bg: "#1C1B19", fg: "#F8F7F4", ac: "#A3B1A4", lbl: "ARCHIVAL EDITION" },
+        custodian: { bg: "#141413", fg: "#F8F7F4", ac: "#C5B388", lbl: "CUSTODIAN OF #0000000" }
+      }[tier];
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, 1080, 1350);
+      ctx.strokeStyle = pal.ac; ctx.lineWidth = 4; ctx.strokeRect(64, 64, 952, 1222);
+      ctx.strokeStyle = pal.fg; ctx.beginPath(); ctx.arc(540, 240, 52, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(495, 285); ctx.lineTo(585, 195); ctx.stroke();
+      ctx.fillStyle = pal.ac; ctx.font = "500 24px monospace"; ctx.textAlign = "center";
+      ctx.fillText("1 DOLLAR NOTHING ARCHIVE", 540, 360);
+      ctx.fillStyle = pal.fg; ctx.font = "700 52px sans-serif";
+      ctx.fillText("CERTIFICATE OF NOTHING", 540, 440);
+      ctx.fillStyle = pal.ac; ctx.font = "500 26px monospace";
+      ctx.fillText(`${pal.lbl} • NO. #${num}`, 540, 510);
+      ctx.fillStyle = pal.fg; ctx.font = "700 62px sans-serif";
+      ctx.fillText(handle || "@yourhandle", 540, 740);
+      ctx.fillStyle = pal.ac; ctx.font = "400 24px sans-serif";
+      ctx.fillText("Verified custodian of absolute, verifiable nothingness.", 540, 830);
+      ctx.fillText(`${SITE_DOMAIN} • ${new Date().toISOString().split("T")[0]}`, 540, 1120);
+    }
+
+    function openModal(tier) {
+      st.tier = tier;
+      const ov = document.getElementById("buyOverlay");
+      ov.classList.add("open");
+      document.getElementById("step1").style.display = "block";
+      document.getElementById("step2").style.display = "none";
+      const cost = tier === "custodian" ? st.kingPrice + 1 : (tier === "archival" ? 5 : (tier === "collector" ? 3 : 1));
+      document.getElementById("mHead").textContent = `${tier.toUpperCase()} — $${cost}`;
+      document.getElementById("payBtn").textContent = `Proceed to Payment — $${cost}`;
+      document.getElementById("urlInp").style.display = tier === "custodian" ? "block" : "none";
+      const num = tier === "custodian" ? "0000000" : String(st.total + 1).padStart(7, "0");
+      drawCert(document.getElementById("hInp").value.trim(), tier, num);
+    }
+
+    function completeOrder() {
+      const handle = document.getElementById("hInp").value.trim() || "@anonymous";
+      const code = document.getElementById("cSel").value;
+      const url = document.getElementById("urlInp").value.trim();
+      const cObj = COUNTRIES.find(x => x.code === code) || COUNTRIES[0];
+
+      if (PAYMENT_LINKS[st.tier]) {
+        window.location.href = PAYMENT_LINKS[st.tier];
+        return;
+      }
+
+      st.total += 1;
+      document.getElementById("totalNum").textContent = st.total;
+      st.counts[code] = (st.counts[code] || 0) + 1;
+      renderCountries();
+
+      let num = String(st.total).padStart(7, "0");
+      if (st.tier === "custodian") {
+        if (st.king) st.former.unshift({ name: st.king, flag: st.kingFlag, price: st.kingPrice });
+        st.kingPrice += 1; st.king = handle; st.kingFlag = cObj.flag; st.kingUrl = url; num = "0000000";
+        document.getElementById("kName").textContent = `${cObj.flag} ${handle}`;
+        document.getElementById("kMeta").innerHTML = `Acquired for $${st.kingPrice}` + (url ? ` • <a href="${url}" target="_blank">Verify ↗</a>` : "");
+        setLang(st.lang);
+        document.getElementById("formerBox").innerHTML = st.former.map(f => `<p class="row"><span>${f.flag} ${f.name}</span><strong>$${f.price}</strong></p>`).join("") || `<p style="font-size:12px;">None yet</p>`;
+      }
+
+      st.entries.unshift({ flag: cObj.flag, handle, tier: st.tier, num });
+      document.getElementById("ledgerBox").innerHTML = st.entries.map(e => `<p class="row"><span>${e.flag} ${e.handle} (${e.tier})</span><span>#${e.num}</span></p>`).join("");
+
+      drawCert(handle, st.tier, num);
+      const data = document.getElementById("certCanvas").toDataURL("image/png");
