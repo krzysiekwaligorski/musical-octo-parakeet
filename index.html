@@ -1,233 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1 DOLLAR NOTHING — Digital Archive</title>
-  <style>
-    :root { --bg: #F8F7F4; --card: #FFFFFF; --line: #E4E2DD; --taupe: #B5ACA0; --espresso: #1C1B19; --sage: #5C6B5E; --muted: #6E6B63; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--espresso); font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 16px 16px 96px; display: flex; justify-content: center; }
-    main { width: 100%; max-width: 440px; }
-    .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 16px; }
-    .brand { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; }
-    .langs button { background: none; border: none; font-size: 11px; padding: 4px 6px; color: var(--muted); border-radius: 6px; cursor: pointer; }
-    .langs button.active { background: #EAE7E0; color: var(--espresso); font-weight: 700; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px 18px; margin-bottom: 12px; text-align: center; }
-    .void { width: 42px; height: 42px; border: 1.5px solid var(--espresso); border-radius: 50%; margin: 0 auto 12px; position: relative; }
-    .void::after { content: ""; position: absolute; top: 50%; left: -5px; width: 50px; height: 1.5px; background: var(--espresso); transform: rotate(-45deg); }
-    .eyebrow { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
-    .k-name { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
-    .k-meta { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .btn { width: 100%; background: var(--espresso); color: #FFF; border: none; border-radius: 999px; padding: 15px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .c-num { font-size: 44px; font-weight: 700; line-height: 1; }
-    .c-sub { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
-    .flags { display: flex; gap: 8px; overflow-x: auto; padding-top: 14px; border-top: 1px solid var(--line); }
-    .f-chip { flex-shrink: 0; background: var(--bg); padding: 6px 10px; border-radius: 12px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .t-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 130px; }
-    .t-box.col { border: 1.5px solid var(--taupe); }
-    .t-box.arc { background: var(--espresso); color: #FFF; border-color: var(--espresso); }
-    .t-title { font-size: 13px; font-weight: 600; line-height: 1.3; }
-    .t-sub { font-size: 10px; color: var(--muted); margin-top: 8px; }
-    .t-box.arc .t-sub { color: #A6A29A; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(248,247,244,0.95); border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding: 12px 10px 20px; max-width: 440px; margin: 0 auto; z-index: 40; }
-    .nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
-    .nav button.active { color: var(--espresso); }
-    .view { display: none; } .view.active { display: block; }
-    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; text-align: left; }
-    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: flex-end; justify-content: center; z-index: 99; }
-    .overlay.open { display: flex; }
-    .sheet { background: var(--bg); width: 100%; max-width: 440px; border-radius: 24px 24px 0 0; padding: 20px 16px 32px; max-height: 90vh; overflow-y: auto; }
-    .inp { width: 100%; padding: 12px; border: 1px solid var(--taupe); border-radius: 12px; margin: 6px 0 12px; font-size: 15px; background: #FFF; }
-    canvas { width: 100%; max-width: 210px; border-radius: 8px; margin: 8px auto; display: block; }
-    .legal { text-align: center; font-size: 11px; color: var(--muted); margin-top: 10px; }
-    .legal button { background: none; border: none; text-decoration: underline; color: var(--muted); margin: 0 6px; font-size: 11px; cursor: pointer; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1 DOLLAR NOTHING</title>
+<meta name="claude:search" content="1 DOLLAR NOTHING is a minimalist gallery-style collectible app. Visitors acquire numbered certificates of nothing for $1, $3 or $5, or take over the Custodian title of Edition #0000000. It shows country rankings, a search and a live certificate preview, in a clean Apple Store or MoMA style.">
+<style>
+:root{color-scheme:light;--bg:#F8F7F4;--card:#fff;--line:#E4E2DD;--col:#B5ACA0;--ink:#1C1B19;--acc:#5C6B5E;--mut:#76736c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:440px;padding:14px 14px 100px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.logo{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.18em;font-weight:600}
+.nul{width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;position:relative;display:inline-block;flex:none}
+.nul:after{content:"";position:absolute;left:50%;top:-4px;width:2px;height:calc(100% + 8px);background:var(--ink);transform:translateX(-50%) rotate(40deg)}
+.lang button{background:none;border:0;font:inherit;font-size:12px;color:var(--mut);padding:4px 5px;cursor:pointer}
+.lang button.on{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+h2{font:400 26px/1.15 Georgia,"Times New Roman",serif;margin:6px 0}
+.big{font:400 40px/1 Georgia,serif}
+.btn{display:block;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+.btn:active{opacity:.85}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+a{color:var(--acc)}
+.cust{display:flex;gap:12px;align-items:center;margin:8px 0}
+.cust .flag{font-size:30px}
+.strip{display:flex;gap:8px;overflow-x:auto;margin:12px -4px 0;padding:4px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);border-radius:12px;padding:6px 9px;text-align:center;min-width:48px;background:#fff}
+.chip.on{border-color:var(--acc)}.chip b{display:block;font-size:12px}.chip span{font-size:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.ed{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.ed .n{font:400 24px Georgia,serif}.ed small{display:block;font-size:10px;color:var(--mut);margin-top:2px}.ed .nm{font-size:11px;font-weight:600;line-height:1.2;min-height:26px}
+.ed.col{border-color:var(--col);border-width:2px}.ed.arc{background:var(--ink);color:#fff;border-color:var(--ink)}.ed.arc small{color:#bbb}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:rgba(248,247,244,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav div{width:100%;max-width:440px;display:flex}
+.nav button{flex:1;background:none;border:0;padding:9px 0 8px;font:inherit;font-size:10px;color:var(--mut);cursor:pointer}
+.nav button i{display:block;font-style:normal;font-size:19px;line-height:1.1}.nav button.on{color:var(--acc);font-weight:700}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.legal{text-align:center;font-size:12px;color:var(--mut);margin-top:18px}.legal a{margin:0 6px;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(28,27,25,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:440px;max-height:94%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.tabs{display:flex;gap:4px;background:#ECEAE5;padding:3px;border-radius:10px;margin:10px 0}
+.tabs button{flex:1;border:0;background:none;padding:8px 0;border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button.on{background:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+canvas,.certimg{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block;margin-top:10px}
+.x{float:right;background:none;border:0;font-size:22px;cursor:pointer}
+.legaltxt{font-size:13px;color:#444}.legaltxt p{margin:8px 0}
+.mut{color:var(--mut);font-size:13px}
+</style>
 </head>
 <body>
-  <main>
-    <header class="top">
-      <span class="brand">1 DOLLAR NOTHING</span>
-      <nav class="langs" id="langBar"></nav>
-    </header>
-
-    <section id="v-home" class="view active">
-      <article class="card">
-        <span class="void"></span>
-        <span class="eyebrow" id="t-eyebrow">Edition #0000000 — Current Custodian</span>
-        <h1 class="k-name" id="kName">Unclaimed</h1>
-        <p class="k-meta" id="kMeta">Starting bid: $1</p>
-        <button type="button" class="btn" id="btnKing">Acquire Custodian Rights — $1</button>
-      </article>
-
-      <article class="card">
-        <p class="c-num" id="totalNum">0</p>
-        <p class="c-sub" id="t-sub">editions issued globally</p>
-        <section class="flags" id="flagStrip"></section>
-      </article>
-
-      <section class="grid3">
-        <button type="button" class="t-box" id="btnStd">
-          <span class="t-title">Standard<br>Edition —<br>$1</span>
-          <span class="t-sub">Archive</span>
-        </button>
-        <button type="button" class="t-box col" id="btnCol">
-          <span class="t-title">Collector<br>Edition —<br>$3</span>
-          <span class="t-sub">Most Acquired</span>
-        </button>
-        <button type="button" class="t-box arc" id="btnArc">
-          <span class="t-title">Archival<br>Edition —<br>$5</span>
-          <span class="t-sub">Pinned</span>
-        </button>
-      </section>
-
-      <footer class="legal">
-        <button type="button" id="bTerms">Terms</button>
-        <button type="button" id="bPriv">Privacy</button>
-        <button type="button" id="bRef">Refunds</button>
-      </footer>
-    </section>
-
-    <section id="v-search" class="view">
-      <article class="card" id="searchBox"></article>
-      <article class="card" id="ledgerBox"><p style="font-size:12px;color:#6E6B63;">No editions issued yet.</p></article>
-    </section>
-
-    <section id="v-ranks" class="view">
-      <article class="card">
-        <span class="eyebrow">Former Custodians of #0000000</span>
-        <section id="formerBox"><p style="font-size:12px;color:#6E6B63;">No former custodians yet.</p></section>
-      </article>
-      <article class="card">
-        <span class="eyebrow">Global Country Ranking</span>
-        <section id="rankBox"></section>
-      </article>
-    </section>
-
-    <section id="v-cert" class="view">
-      <article class="card" id="myCertBox"><p style="font-size:12px;color:#6E6B63;">No certificate issued yet.</p></article>
-    </section>
-  </main>
-
-  <nav class="nav">
-    <button type="button" class="active" id="n-home">Home</button>
-    <button type="button" id="n-search">Search</button>
-    <button type="button" id="n-ranks">Rankings</button>
-    <button type="button" id="n-buy">Acquire</button>
-    <button type="button" id="n-cert">Certificate</button>
-  </nav>
-
-  <section id="modalHost"></section>
-
-  <script>
-    const PAYMENT_LINKS = { standard: "", collector: "", archival: "", custodian: "" };
-    const SITE_DOMAIN = "1DOLLARNOTHING.COM";
-
-    const I18N = {
-      en: { eyebrow: "Edition #0000000 — Current Custodian", unclaimed: "Unclaimed", bid: "Starting bid: $1", claim: "Acquire Custodian Rights", sub: "editions issued globally" },
-      pl: { eyebrow: "Edycja #0000000 — Obecny Kustosz", unclaimed: "Nieobsadzona", bid: "Cena wywoławcza: $1", claim: "Przejmij Tytuł Kustosza", sub: "wydanych edycji na świecie" },
-      es: { eyebrow: "Edición #0000000 — Custodio Actual", unclaimed: "Sin reclamar", bid: "Oferta inicial: $1", claim: "Adquirir Derechos", sub: "ediciones emitidas" },
-      de: { eyebrow: "Edition #0000000 — Aktueller Kurator", unclaimed: "Unbesetzt", bid: "Startgebot: $1", claim: "Kurator-Rechte Erwerben", sub: "ausgestellte Editionen" },
-      fr: { eyebrow: "Édition #0000000 — Conservateur Actuel", unclaimed: "Non réclamé", bid: "Offre de départ : $1", claim: "Acquérir les Droits", sub: "éditions émises" }
-    };
-
-    const CODES = ["PL","US","GB","DE","FR","CA","AU","JP","KR","BR","ES","IT","NL","SE","NO","CH","UA","IN","MX","AR","TR","AE","SG","ZA"];
-    const flagOf = c => c.replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0)));
-    const dn = typeof Intl !== "undefined" && Intl.DisplayNames ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
-    const COUNTRIES = CODES.map(c => ({ code: c, flag: flagOf(c), name: dn ? dn.of(c) : c }));
-
-    let st = { lang: "en", total: 0, king: null, kingFlag: "", kingPrice: 0, kingUrl: "", tier: "standard", former: [], counts: {}, entries: [] };
-    COUNTRIES.forEach(c => st.counts[c.code] = 0);
-
-    function setLang(l) {
-      st.lang = I18N[l] ? l : "en";
-      const t = I18N[st.lang];
-      document.querySelectorAll("#langBar button").forEach(b => b.classList.toggle("active", b.dataset.l === st.lang));
-      document.getElementById("t-eyebrow").textContent = t.eyebrow;
-      if (!st.king) {
-        document.getElementById("kName").textContent = t.unclaimed;
-        document.getElementById("kMeta").textContent = t.bid;
-      }
-      document.getElementById("btnKing").textContent = `${t.claim} — $${st.kingPrice + 1}`;
-      document.getElementById("t-sub").textContent = t.sub;
-    }
-
-    function renderCountries() {
-      const sorted = [...COUNTRIES].sort((a, b) => (st.counts[b.code] - st.counts[a.code]) || a.name.localeCompare(b.name));
-      document.getElementById("flagStrip").innerHTML = sorted.map(c => `<span class="f-chip">${c.flag} ${c.code} ${st.counts[c.code]}</span>`).join("");
-      document.getElementById("rankBox").innerHTML = sorted.map((c, i) => `<p class="row"><span>#${i + 1} ${c.flag} ${c.name}</span><strong>${st.counts[c.code]}</strong></p>`).join("");
-    }
-
-    function drawCert(handle, tier, num) {
-      const cv = document.getElementById("certCanvas");
-      if (!cv) return;
-      const ctx = cv.getContext("2d");
-      const pal = {
-        standard: { bg: "#F8F7F4", fg: "#1C1B19", ac: "#6E6B63", lbl: "STANDARD EDITION" },
-        collector: { bg: "#F4F6F4", fg: "#1C1B19", ac: "#5C6B5E", lbl: "COLLECTOR EDITION" },
-        archival: { bg: "#1C1B19", fg: "#F8F7F4", ac: "#A3B1A4", lbl: "ARCHIVAL EDITION" },
-        custodian: { bg: "#141413", fg: "#F8F7F4", ac: "#C5B388", lbl: "CUSTODIAN OF #0000000" }
-      }[tier];
-      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, 1080, 1350);
-      ctx.strokeStyle = pal.ac; ctx.lineWidth = 4; ctx.strokeRect(64, 64, 952, 1222);
-      ctx.strokeStyle = pal.fg; ctx.beginPath(); ctx.arc(540, 240, 52, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(495, 285); ctx.lineTo(585, 195); ctx.stroke();
-      ctx.fillStyle = pal.ac; ctx.font = "500 24px monospace"; ctx.textAlign = "center";
-      ctx.fillText("1 DOLLAR NOTHING ARCHIVE", 540, 360);
-      ctx.fillStyle = pal.fg; ctx.font = "700 52px sans-serif";
-      ctx.fillText("CERTIFICATE OF NOTHING", 540, 440);
-      ctx.fillStyle = pal.ac; ctx.font = "500 26px monospace";
-      ctx.fillText(`${pal.lbl} • NO. #${num}`, 540, 510);
-      ctx.fillStyle = pal.fg; ctx.font = "700 62px sans-serif";
-      ctx.fillText(handle || "@yourhandle", 540, 740);
-      ctx.fillStyle = pal.ac; ctx.font = "400 24px sans-serif";
-      ctx.fillText("Verified custodian of absolute, verifiable nothingness.", 540, 830);
-      ctx.fillText(`${SITE_DOMAIN} • ${new Date().toISOString().split("T")[0]}`, 540, 1120);
-    }
-
-    function openModal(tier) {
-      st.tier = tier;
-      const ov = document.getElementById("buyOverlay");
-      ov.classList.add("open");
-      document.getElementById("step1").style.display = "block";
-      document.getElementById("step2").style.display = "none";
-      const cost = tier === "custodian" ? st.kingPrice + 1 : (tier === "archival" ? 5 : (tier === "collector" ? 3 : 1));
-      document.getElementById("mHead").textContent = `${tier.toUpperCase()} — $${cost}`;
-      document.getElementById("payBtn").textContent = `Proceed to Payment — $${cost}`;
-      document.getElementById("urlInp").style.display = tier === "custodian" ? "block" : "none";
-      const num = tier === "custodian" ? "0000000" : String(st.total + 1).padStart(7, "0");
-      drawCert(document.getElementById("hInp").value.trim(), tier, num);
-    }
-
-    function completeOrder() {
-      const handle = document.getElementById("hInp").value.trim() || "@anonymous";
-      const code = document.getElementById("cSel").value;
-      const url = document.getElementById("urlInp").value.trim();
-      const cObj = COUNTRIES.find(x => x.code === code) || COUNTRIES[0];
-
-      if (PAYMENT_LINKS[st.tier]) {
-        window.location.href = PAYMENT_LINKS[st.tier];
-        return;
-      }
-
-      st.total += 1;
-      document.getElementById("totalNum").textContent = st.total;
-      st.counts[code] = (st.counts[code] || 0) + 1;
-      renderCountries();
-
-      let num = String(st.total).padStart(7, "0");
-      if (st.tier === "custodian") {
-        if (st.king) st.former.unshift({ name: st.king, flag: st.kingFlag, price: st.kingPrice });
-        st.kingPrice += 1; st.king = handle; st.kingFlag = cObj.flag; st.kingUrl = url; num = "0000000";
-        document.getElementById("kName").textContent = `${cObj.flag} ${handle}`;
-        document.getElementById("kMeta").innerHTML = `Acquired for $${st.kingPrice}` + (url ? ` • <a href="${url}" target="_blank">Verify ↗</a>` : "");
-        setLang(st.lang);
-        document.getElementById("formerBox").innerHTML = st.former.map(f => `<p class="row"><span>${f.flag} ${f.name}</span><strong>$${f.price}</strong></p>`).join("") || `<p style="font-size:12px;">None yet</p>`;
-      }
-
-      st.entries.unshift({ flag: cObj.flag, handle, tier: st.tier, num });
-      document.getElementById("ledgerBox").innerHTML = st.entries.map(e => `<p class="row"><span>${e.flag} ${e.handle} (${e.tier})</span><span>#${e.num}</span></p>`).join("");
-
-      drawCert(handle, st.tier, num);
-      const data = document.getElementById("certCanvas").toDataURL("image/png");
+<div id="app">
+ <div class="top"><div class="logo"><span class="nul"></span>1 DOLLAR NOTHING</div><div class="lang" id="lang"></div></div>
+ <main id="main"></main>
+ <div class="legal"><a data-l="tos">Terms of Service</a>·<a data-l="pp">Privacy Policy</a>·<a data-l="rp">Refund Policy</a><p style="margin-top:8px">© 1 DOLLAR NOTHING</p></div>
+</div>
+<nav class="nav"><div id="nav"></div></nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<script>
+const PAYMENT_LINKS = {}; // e.g. {std:"https://...", col:"...", arc:"...", cus:"..."}
+const T={
+en:{home:"Home",search:"Search",rank:"Rankings",acq:"Acquire",cert:"Certificate",cur:"Current Custodian",uncl:"Unclaimed",start:"Starting bid",next:"Next bid",btn:"Acquire Custodian Rights",glob:"Global acquisitions",ctry:"Countries",sph:"@handle or #0000001",nores:"No results.",form:"Former Custodians of #0000000",noform:"No former custodians yet.",handle:"Your @handle",country:"Country",prof:"Profile URL (https://…)",cont:"Continue",back:"Back",pay:"Pay",dl:"Download PNG",nocert:"No certificate yet.",saved:"Certificate issued",pick:"Select country",ranks:"Country ranking",hold:"Long-press the image to save it if the download does not start."},
+pl:{home:"Start",search:"Szukaj",rank:"Rankingi",acq:"Kup",cert:"Certyfikat",cur:"Obecny Kustosz",uncl:"Nieprzejęty",start:"Cena wywoławcza",next:"Następna cena",btn:"Przejmij prawa Kustosza",glob:"Zakupy na świecie",ctry:"Kraje",sph:"@nick lub #0000001",nores:"Brak wyników.",form:"Dawni Kustosze #0000000",noform:"Brak dawnych Kustoszy.",handle:"Twój @nick",country:"Kraj",prof:"Link do profilu (https://…)",cont:"Dalej",back:"Wstecz",pay:"Zapłać",dl:"Pobierz PNG",nocert:"Brak certyfikatu.",saved:"Certyfikat wystawiony",pick:"Wybierz kraj",ranks:"Ranking krajów",hold:"Jeśli pobieranie nie ruszy, przytrzymaj obraz, aby go zapisać."},
+es:{home:"Inicio",search:"Buscar",rank:"Rankings",acq:"Comprar",cert:"Certificado",cur:"Custodio actual",uncl:"Sin reclamar",start:"Puja inicial",next:"Siguiente puja",btn:"Adquirir derechos de Custodio",glob:"Adquisiciones globales",ctry:"Países",sph:"@usuario o #0000001",nores:"Sin resultados.",form:"Antiguos Custodios de #0000000",noform:"Aún no hay antiguos custodios.",handle:"Tu @usuario",country:"País",prof:"URL del perfil (https://…)",cont:"Continuar",back:"Atrás",pay:"Pagar",dl:"Descargar PNG",nocert:"Aún no hay certificado.",saved:"Certificado emitido",pick:"Elige país",ranks:"Ranking de países",hold:"Si la descarga no empieza, mantén pulsada la imagen para guardarla."},
+de:{home:"Start",search:"Suche",rank:"Rangliste",acq:"Kaufen",cert:"Zertifikat",cur:"Aktueller Kustos",uncl:"Unbeansprucht",start:"Startgebot",next:"Nächstes Gebot",btn:"Kustoden-Rechte erwerben",glob:"Weltweite Erwerbungen",ctry:"Länder",sph:"@Name oder #0000001",nores:"Keine Treffer.",form:"Frühere Kustoden von #0000000",noform:"Noch keine früheren Kustoden.",handle:"Dein @Name",country:"Land",prof:"Profil-URL (https://…)",cont:"Weiter",back:"Zurück",pay:"Bezahlen",dl:"PNG laden",nocert:"Noch kein Zertifikat.",saved:"Zertifikat ausgestellt",pick:"Land wählen",ranks:"Länderranking",hold:"Startet der Download nicht, halte das Bild gedrückt, um es zu speichern."},
+fr:{home:"Accueil",search:"Recherche",rank:"Classements",acq:"Acheter",cert:"Certificat",cur:"Conservateur actuel",uncl:"Non réclamé",start:"Mise de départ",next:"Prochaine mise",btn:"Acquérir les droits de Conservateur",glob:"Acquisitions mondiales",ctry:"Pays",sph:"@pseudo ou #0000001",nores:"Aucun résultat.",form:"Anciens Conservateurs de #0000000",noform:"Pas encore d’anciens conservateurs.",handle:"Ton @pseudo",country:"Pays",prof:"URL du profil (https://…)",cont:"Continuer",back:"Retour",pay:"Payer",dl:"Télécharger le PNG",nocert:"Pas encore de certificat.",saved:"Certificat émis",pick:"Choisir un pays",ranks:"Classement des pays",hold:"Si le téléchargement ne démarre pas, appuie longuement sur l’image pour l’enregistrer."}};
+const LEG={tos:["Terms of Service","1 DOLLAR NOTHING sells numbered digital certificates that represent nothing beyond the record of acquisition. Each certificate is a commemorative artwork, carries no financial value, no resale guarantee and no ownership of any asset. Custodian status of Edition #0000000 lasts until another buyer acquires it at a higher price. Names, handles and links you submit must be lawful and must not infringe the rights of others; we may remove content that does."],pp:["Privacy Policy","We store only the handle, country and optional profile URL you submit, and the acquisition record, so that we can display rankings and certificates. We do not sell personal data. Payments are handled by third-party processors who receive the data needed to complete a purchase. You may request deletion of your record at any time."],rp:["Refund Policy","Because certificates are issued instantly and are digital, all sales are final. If you were charged in error or received a duplicate charge, contact us within 14 days and we will refund the affected payment."]};
+const PRICE={std:1,col:3,arc:5};
+const NAME={std:"Standard Edition",col:"Collector Edition",arc:"Archival Edition",cus:"Custodian #0000000"};
+const KEY="d1n_v1";
+let S={cusPrice:1,cus:null,former:[],next:1,buys:[],counts:{},last:null};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{const c=Object.assign({},S);localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
+let lang=(navigator.language||"en").slice(0,2).toLowerCase();if(!T[lang])lang="en";
+try{const l=localStorage.getItem("d1n_lang");if(T[l])lang=l}catch(e){}
+const t=k=>T[lang][k]||T.en[k]||k;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+// countries
+const EXC=new Set("AC CP DG EA EU EZ IC QO TA UN XA XB ZZ".split(" "));
+const CTRY=(()=>{let dn;try{dn=new Intl.DisplayNames(["en"],{type:"region"})}catch(e){return[]}
+const out=[],A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+for(const a of A)for(const b of A){const c=a+b;if(EXC.has(c))continue;let n;try{n=dn.of(c)}catch(e){continue}
+if(n&&n!==c&&!/Unknown/i.test(n))out.push(c)}return out})();
+const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+const cname=(c,l)=>{try{return new Intl.DisplayNames([l||lang],{type:"region"}).of(c)}catch(e){return c}};
+const safeUrl=u=>{try{const x=new URL(u);return/^https?:$/.test(x.protocol)?x.href:""}catch(e){return""}};
+const nh=h=>{h=String(h||"").replace(/\s+/g,"").replace(/^@+/,"").slice(0,24);return h?"@"+h:""};
+const pad=n=>String(n).padStart(7,"0");
+let page="home";
+// chrome
+function chrome(){
+ $("#lang").innerHTML=["en","pl","es","de","fr"].map(l=>`<button class="${l===lang?"on":""}" data-g="${l}">${l.toUpperCase()}</button>`).join("");
+ const ic={home:"⌂",search:"⌕",rank:"≡",acq:"+",cert:"▤"};
+ $("#nav").innerHTML=Object.keys(ic).map(k=>`<button class="${page===k?"on":""}" data-p="${k}"><i>${ic[k]}</i>${t(k)}</button>`).join("");
+}
+function custBlock(){
+ const c=S.cus;
+ if(!c)return`<div class="big">${t("uncl")}</div><p class="mut" style="margin-top:6px">${t("start")}: $1</p>`;
+ const u=safeUrl(c.url);
+ return`<div class="cust"><span class="flag">${flag(c.cc)}</span><div><b>${esc(c.handle)}</b><br>${u?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(u.replace(/^https?:\/\//,""))}</a>`:""}</div></div><p class="mut">${t("next")}: $${S.cusPrice}</p>`;
+}
+function sorted(){return CTRY.slice().sort((a,b)=>(S.counts[b]||0)-(S.counts[a]||0)||cname(a,"en").localeCompare(cname(b,"en")))}
+function render(){
+ chrome();const m=$("#main");
+ if(page==="home"){
+  m.innerHTML=`<div class="card"><div class="lbl">Edition #0000000 — ${t("cur")}</div><div style="display:flex;gap:14px;align-items:center;margin-top:8px"><span class="nul" style="width:46px;height:46px"></span><div style="flex:1">${custBlock()}</div></div><button class="btn" data-o="cus">${t("btn")} — $${S.cusPrice}</button></div>
+  <div class="card"><div class="lbl">${t("glob")}</div><div class="big" style="margin-top:6px">${S.buys.length.toLocaleString()}</div><div class="strip">${sorted().map(c=>`<div class="chip ${S.counts[c]?"on":""}" title="${esc(cname(c))}"><span>${flag(c)}</span><b>${S.counts[c]||0}</b></div>`).join("")}</div></div>
+  <div class="grid3">
+   <button class="ed" data-o="std"><div class="nm">Standard Edition</div><div class="n">$1</div><small>Archive</small></button>
+   <button class="ed col" data-o="col"><div class="nm">Collector Edition</div><div class="n">$3</div><small>Most Acquired</small></button>
+   <button class="ed arc" data-o="arc"><div class="nm">Archival Edition</div><div class="n">$5</div><small>Pinned</small></button></div>`;
+ }
+ if(page==="search"){
+  m.innerHTML=`<div class="card"><input id="q" placeholder="${esc(t("sph"))}" autocomplete="off"><div id="res" style="margin-top:8px"></div></div>`;
+  $("#q").oninput=e=>{const q=e.target.value.trim().toLowerCase().replace(/^@/,"");let r=[];
+   if(q){const num=q.startsWith("#")?q.slice(1).replace(/^0+/,""):null;
+    r=S.buys.filter(b=>num!==null?String(parseInt(b.num)||0)===num||(num===""&&b.num==0):b.handle.toLowerCase().replace("@","").includes(q))}
+   $("#res").innerHTML=!q?"":r.length?r.slice(-30).reverse().map(row).join(""):`<p class="mut">${t("nores")}</p>`};
+ }
+ if(page==="rank"){
+  const top=sorted().filter(c=>S.counts[c]).slice(0,25);
+  m.innerHTML=`<div class="card"><div class="lbl">${t("ranks")}</div>${top.length?top.map((c,i)=>`<div class="row"><span>${i+1}. ${flag(c)} ${esc(cname(c))}</span><b>${S.counts[c]}</b></div>`).join(""):`<p class="mut">${t("nores")}</p>`}</div>
+  <div class="card"><div class="lbl">${t("form")}</div>${S.former.length?S.former.slice().reverse().map(f=>{const u=safeUrl(f.url);return`<div class="row"><span>${flag(f.cc)} <b>${esc(f.handle)}</b>${u?`<br><a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(u.replace(/^https?:\/\//,""))}</a>`:""}</span><b>$${f.price}</b></div>`}).join(""):`<p class="mut">${t("noform")}</p>`}</div>`;
+ }
+ if(page==="acq"){
+  m.innerHTML=`<div class="card"><div class="grid3" style="margin:0;grid-template-columns:1fr 1fr"><button class="ed" data-o="std"><div class="n">$1</div><small>Standard</small></button><button class="ed col" data-o="col"><div class="n">$3</div><small>Collector</small></button><button class="ed arc" data-o="arc"><div class="n">$5</div><small>Archival</small></button><button class="ed" data-o="cus"><div class="n">$${S.cusPrice}</div><small>Custodian #0000000</small></button></div></div>`;
+ }
+ if(page==="cert"){
+  m.innerHTML=`<div class="card">${S.last?`<img class="certimg" src="${S.last.img}" alt="Certificate"><button class="btn" id="dl">${t("dl")}</button><p class="mut" style="margin-top:8px">${t("hold")}</p>`:`<p class="mut">${t("nocert")}</p>`}</div>`;
+  const d=$("#dl");if(d)d.onclick=()=>dlPNG(S.last.img,S.last.name);
+ }
+}
+const row=b=>`<div class="row"><span>${flag(b.cc)} <b>${esc(b.handle)}</b><br><span class="mut">${NAME[b.tier]}</span></span><b>#${pad(b.num)}</b></div>`;
+// certificate
+function drawCert(cv,o){
+ const W=1080,H=1350,x=cv.getContext("2d");cv.width=W;cv.height=H;
+ const dark=o.tier==="arc",bg=dark?"#1C1B19":"#F8F7F4",fg=dark?"#F8F7F4":"#1C1B19",mu=dark?"#9d9a92":"#76736c";
+ const bc={std:"#E4E2DD",col:"#B5ACA0",arc:"#5C6B5E",cus:"#5C6B5E"}[o.tier];
+ x.fillStyle=bg;x.fillRect(0,0,W,H);
+ x.strokeStyle=bc;x.lineWidth=o.tier==="col"?18:8;x.strokeRect(50,50,W-100,H-100);
+ x.strokeStyle=bc;x.lineWidth=2;x.strokeRect(78,78,W-156,H-156);
+ x.textAlign="center";x.fillStyle=mu;x.font="600 28px Helvetica,Arial,sans-serif";
+ try{x.letterSpacing="8px"}catch(e){}
+ x.fillText("1 DOLLAR NOTHING",W/2,165);
+ try{x.letterSpacing="0px"}catch(e){}
+ x.strokeStyle=fg;x.lineWidth=16;x.beginPath();x.arc(W/2,420,150,0,7);x.stroke();
+ x.beginPath();x.moveTo(W/2-120,420+150);x.lineTo(W/2+120,420-150);x.stroke();
+ x.fillStyle=fg;x.font="400 64px Georgia,serif";x.fillText("Certificate of Acquisition",W/2,720);
+ x.fillStyle=mu;x.font="400 32px Georgia,serif";x.fillText(NAME[o.tier].toUpperCase()+(o.tier==="cus"?" · $"+o.price:" · $"+PRICE[o.tier]),W/2,780);
+ x.fillStyle=fg;x.font="400 56px Georgia,serif";x.fillText("Edition #"+o.num,W/2,880);
+ x.font="700 64px Helvetica,Arial,sans-serif";let h=o.handle||"@yourhandle",sz=64;
+ while(x.measureText(h).width>820&&sz>24){sz-=4;x.font="700 "+sz+"px Helvetica,Arial,sans-serif"}
+ x.fillStyle=o.handle?fg:mu;x.fillText(h,W/2,990);
+ x.fillStyle=mu;x.font="400 34px Helvetica,Arial,sans-serif";
+ x.fillText(o.cc?cname(o.cc,"en")+" ("+o.cc+")":"—",W/2,1050);
+ if(o.tier==="cus"&&o.url){let u=o.url.replace(/^https?:\/\//,"");if(u.length>44)u=u.slice(0,43)+"…";x.fillStyle=dark?"#9fb3a2":"#5C6B5E";x.fillText(u,W/2,1105)}
+ x.fillStyle=mu;x.font="400 26px Helvetica,Arial,sans-serif";x.fillText(o.date,W/2,1215);
+ x.font="italic 26px Georgia,serif";x.fillText("Nothing, authenticated.",W/2,1260);
+}
+// modal
+let M=null;
+function openModal(tier){M={tier,handle:"",cc:"",url:"",step:1,done:null};drawModal()}
+function curNum(){return M.tier==="cus"?pad(0):pad(S.next)}
+function cur(){return{tier:M.tier,handle:nh(M.handle),cc:M.cc,url:M.tier==="cus"?safeUrl(M.url):"",num:curNum(),price:M.tier==="cus"?S.cusPrice:PRICE[M.tier],date:new Date().toISOString().slice(0,10)}}
+function drawModal(){
+ const sh=$("#sheet"),o=cur();$("#ov").classList.add("show");
+ const tabs=["std","col","arc","cus"].map(k=>`<button class="${M.tier===k?"on":""}" data-m="${k}">$${k==="cus"?S.cusPrice+"★".slice(0,0):PRICE[k]}${k==="cus"?" ∅":""}</button>`).join("");
+ if(M.done){
+  sh.innerHTML=`<button class="x" data-c="1">×</button><div class="lbl">${t("saved")}</div><h2>#${M.done.num}</h2><img class="certimg" src="${M.done.img}" alt="Certificate"><button class="btn" id="dl2">${t("dl")}</button><p class="mut" style="margin-top:8px">${t("hold")}</p>`;
+  $("#dl2").onclick=()=>dlPNG(M.done.img,M.done.name);return}
+ const ok=o.handle.length>1&&o.cc&&(M.tier!=="cus"||o.url);
+ if(M.step===1){
+  sh.innerHTML=`<button class="x" data-c="1">×</button><div class="lbl">${NAME[M.tier]}</div><div class="tabs">${tabs}</div>
+  <input id="fh" placeholder="${esc(t("handle"))}" value="${esc(M.handle)}" maxlength="25" autocomplete="off">
+  <select id="fc"><option value="">${esc(t("pick"))}</option>${CTRY.slice().sort((a,b)=>cname(a).localeCompare(cname(b))).map(c=>`<option value="${c}" ${c===M.cc?"selected":""}>${flag(c)} ${esc(cname(c))}</option>`).join("")}</select>
+  ${M.tier==="cus"?`<input id="fu" placeholder="${esc(t("prof"))}" value="${esc(M.url)}" inputmode="url">`:""}
+  <canvas id="cv"></canvas><button class="btn" id="go" ${ok?"":"disabled"}>${t("cont")}</button>`;
+  drawCert($("#cv"),o);
+  $("#fh").oninput=e=>{M.handle=e.target.value;upd()};$("#fc").onchange=e=>{M.cc=e.target.value;upd()};
+  const fu=$("#fu");if(fu)fu.oninput=e=>{M.url=e.target.value;upd()};
+  $("#go").onclick=()=>{M.step=2;drawModal()};
+ }else{
+  const link=PAYMENT_LINKS[M.tier];
+  sh.innerHTML=`<button class="x" data-c="1">×</button><div class="lbl">${NAME[M.tier]}</div><h2>$${o.price}</h2><p class="mut">${esc(o.handle)} · ${flag(o.cc)} ${esc(cname(o.cc,"en"))}</p><canvas id="cv"></canvas>
+  <button class="btn" id="pay">${t("pay")} — $${o.price}</button><button class="btn ghost" id="bk">${t("back")}</button>`;
+  drawCert($("#cv"),o);
+  $("#bk").onclick=()=>{M.step=1;drawModal()};
+  $("#pay").onclick=()=>{if(link){window.open(link,"_blank","noopener");}issue()};
+ }
+}
+function upd(){const o=cur();drawCert($("#cv"),o);const ok=o.handle.length>1&&o.cc&&(M.tier!=="cus"||o.url);$("#go").disabled=!ok}
+function issue(){
+ const o=cur(),cv=document.createElement("canvas");
+ if(M.tier==="cus"){if(S.cus)S.former.push(Object.assign({},S.cus));S.cus={handle:o.handle,cc:o.cc,url:o.url,price:o.price};S.cusPrice=o.price+1}
+ else S.next++;
+ S.buys.push({num:o.num,tier:o.tier,handle:o.handle,cc:o.cc,price:o.price});
+ S.counts[o.cc]=(S.counts[o.cc]||0)+1;
+ drawCert(cv,o);const img=cv.toDataURL("image/png");
+ S.last={img,name:"1dollarnothing-"+o.num+".png"};
+ save();M.done={num:o.num,img,name:S.last.name};
+ drawModal();render();
+}
+function dlPNG(url,name){try{const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}}
+function legal(k){const[h,b]=LEG[k];$("#sheet").innerHTML=`<button class="x" data-c="1">×</button><h2>${h}</h2><div class="legaltxt"><p>${b}</p><p>Last updated: 2026. Contact: support@1dollarnothing.example</p></div>`;$("#ov").classList.add("show");M=null}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-g]");if(g){lang=g.dataset.g;try{localStorage.setItem("d1n_lang",lang)}catch(x){}render();return}
+ const p=e.target.closest("[data-p]");if(p){page=p.dataset.p;render();scrollTo(0,0);return}
+ const o=e.target.closest("[data-o]");if(o){openModal(o.dataset.o);return}
+ const m=e.target.closest("[data-m]");if(m&&M){M.tier=m.dataset.m;drawModal();return}
+ const l=e.target.closest("[data-l]");if(l){legal(l.dataset.l);return}
+ if(e.target.closest("[data-c]")||e.target.id==="ov"){$("#ov").classList.remove("show");M=null}
+});
+render();
+</script>
+</body>
+</html>
