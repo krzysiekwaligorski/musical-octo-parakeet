@@ -62,23 +62,31 @@ canvas,.certimg{width:100%;height:auto;border:1px solid var(--line);border-radiu
 <nav class="nav"><div id="nav"></div></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <script>
-const PAYMENT_LINKS = {}; // e.g. {std:"https://...", col:"...", arc:"...", cus:"..."}
-const T={
-en:{home:"Home",search:"Search",rank:"Rankings",acq:"Acquire",cert:"Certificate",cur:"Current Custodian",uncl:"Unclaimed",start:"Starting bid",next:"Next bid",btn:"Acquire Custodian Rights",glob:"Global acquisitions",ctry:"Countries",sph:"@handle or #0000001",nores:"No results.",form:"Former Custodians of #0000000",noform:"No former custodians yet.",handle:"Your @handle",country:"Country",prof:"Profile URL (https://…)",cont:"Continue",back:"Back",pay:"Pay",dl:"Download PNG",nocert:"No certificate yet.",saved:"Certificate issued",pick:"Select country",ranks:"Country ranking",hold:"Long-press the image to save it if the download does not start."},
-pl:{home:"Start",search:"Szukaj",rank:"Rankingi",acq:"Kup",cert:"Certyfikat",cur:"Obecny Kustosz",uncl:"Nieprzejęty",start:"Cena wywoławcza",next:"Następna cena",btn:"Przejmij prawa Kustosza",glob:"Zakupy na świecie",ctry:"Kraje",sph:"@nick lub #0000001",nores:"Brak wyników.",form:"Dawni Kustosze #0000000",noform:"Brak dawnych Kustoszy.",handle:"Twój @nick",country:"Kraj",prof:"Link do profilu (https://…)",cont:"Dalej",back:"Wstecz",pay:"Zapłać",dl:"Pobierz PNG",nocert:"Brak certyfikatu.",saved:"Certyfikat wystawiony",pick:"Wybierz kraj",ranks:"Ranking krajów",hold:"Jeśli pobieranie nie ruszy, przytrzymaj obraz, aby go zapisać."},
-es:{home:"Inicio",search:"Buscar",rank:"Rankings",acq:"Comprar",cert:"Certificado",cur:"Custodio actual",uncl:"Sin reclamar",start:"Puja inicial",next:"Siguiente puja",btn:"Adquirir derechos de Custodio",glob:"Adquisiciones globales",ctry:"Países",sph:"@usuario o #0000001",nores:"Sin resultados.",form:"Antiguos Custodios de #0000000",noform:"Aún no hay antiguos custodios.",handle:"Tu @usuario",country:"País",prof:"URL del perfil (https://…)",cont:"Continuar",back:"Atrás",pay:"Pagar",dl:"Descargar PNG",nocert:"Aún no hay certificado.",saved:"Certificado emitido",pick:"Elige país",ranks:"Ranking de países",hold:"Si la descarga no empieza, mantén pulsada la imagen para guardarla."},
-de:{home:"Start",search:"Suche",rank:"Rangliste",acq:"Kaufen",cert:"Zertifikat",cur:"Aktueller Kustos",uncl:"Unbeansprucht",start:"Startgebot",next:"Nächstes Gebot",btn:"Kustoden-Rechte erwerben",glob:"Weltweite Erwerbungen",ctry:"Länder",sph:"@Name oder #0000001",nores:"Keine Treffer.",form:"Frühere Kustoden von #0000000",noform:"Noch keine früheren Kustoden.",handle:"Dein @Name",country:"Land",prof:"Profil-URL (https://…)",cont:"Weiter",back:"Zurück",pay:"Bezahlen",dl:"PNG laden",nocert:"Noch kein Zertifikat.",saved:"Zertifikat ausgestellt",pick:"Land wählen",ranks:"Länderranking",hold:"Startet der Download nicht, halte das Bild gedrückt, um es zu speichern."},
-fr:{home:"Accueil",search:"Recherche",rank:"Classements",acq:"Acheter",cert:"Certificat",cur:"Conservateur actuel",uncl:"Non réclamé",start:"Mise de départ",next:"Prochaine mise",btn:"Acquérir les droits de Conservateur",glob:"Acquisitions mondiales",ctry:"Pays",sph:"@pseudo ou #0000001",nores:"Aucun résultat.",form:"Anciens Conservateurs de #0000000",noform:"Pas encore d’anciens conservateurs.",handle:"Ton @pseudo",country:"Pays",prof:"URL du profil (https://…)",cont:"Continuer",back:"Retour",pay:"Payer",dl:"Télécharger le PNG",nocert:"Pas encore de certificat.",saved:"Certificat émis",pick:"Choisir un pays",ranks:"Classement des pays",hold:"Si le téléchargement ne démarre pas, appuie longuement sur l’image pour l’enregistrer."}};
-const LEG={tos:["Terms of Service","1 DOLLAR NOTHING sells numbered digital certificates that represent nothing beyond the record of acquisition. Each certificate is a commemorative artwork, carries no financial value, no resale guarantee and no ownership of any asset. Custodian status of Edition #0000000 lasts until another buyer acquires it at a higher price. Names, handles and links you submit must be lawful and must not infringe the rights of others; we may remove content that does."],pp:["Privacy Policy","We store only the handle, country and optional profile URL you submit, and the acquisition record, so that we can display rankings and certificates. We do not sell personal data. Payments are handled by third-party processors who receive the data needed to complete a purchase. You may request deletion of your record at any time."],rp:["Refund Policy","Because certificates are issued instantly and are digital, all sales are final. If you were charged in error or received a duplicate charge, contact us within 14 days and we will refund the affected payment."]};
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const SITE_DOMAIN = "1DOLLARNOTHING.COM";
+const SUPPORT_EMAIL = "support@1dollarnothing.com";
+// Checkout URLs from Lemon Squeezy / Paddle. Set each product's redirect after purchase to https://YOUR-SITE/?paid=1
+const PAYMENT_LINKS = {standard:"",collector:"",archival:"",custodian:""};
+const API = SUPABASE_URL.replace(/\/$/,"");
+const MOD = " The operator may remove from the public registry, at its sole discretion and without prior notice, any handle, name or link that is vulgar, offensive, unlawful, misleading or infringing the rights of others.";
+const I18N={
+en:{err:"Something went wrong. Please try again or contact support.",share:"Share Certificate",home:"Home",search:"Search",rank:"Rankings",acq:"Acquire",cert:"Certificate",cur:"Current Custodian",uncl:"Unclaimed",start:"Starting bid",next:"Next bid",btn:"Acquire Custodian Rights",glob:"Global acquisitions",ctry:"Countries",sph:"@handle or #0000001",nores:"No results.",form:"Former Custodians of #0000000",noform:"No former custodians yet.",handle:"Your @handle",country:"Country",prof:"Profile URL (https://…)",cont:"Continue",back:"Back",pay:"Pay",dl:"Download PNG",nocert:"No certificate yet.",saved:"Certificate issued",pick:"Select country",ranks:"Country ranking",hold:"Long-press the image to save it if the download does not start."},
+pl:{err:"Coś poszło nie tak. Spróbuj ponownie lub napisz do nas.",share:"Udostępnij certyfikat",home:"Start",search:"Szukaj",rank:"Rankingi",acq:"Kup",cert:"Certyfikat",cur:"Obecny Kustosz",uncl:"Wolne",start:"Cena wywoławcza",next:"Kolejna cena",btn:"Przejmij prawa Kustosza",glob:"Zakupy na całym świecie",ctry:"Kraje",sph:"@nick lub #0000001",nores:"Brak wyników.",form:"Byli Kustosze edycji #0000000",noform:"Nie ma jeszcze byłych Kustoszy.",handle:"Twój @nick",country:"Kraj",prof:"Link do profilu (https://…)",cont:"Dalej",back:"Wstecz",pay:"Zapłać",dl:"Pobierz PNG",nocert:"Nie masz jeszcze certyfikatu.",saved:"Certyfikat został wystawiony",pick:"Wybierz kraj",ranks:"Ranking krajów",hold:"Jeśli pobieranie nie ruszy, przytrzymaj obraz, aby go zapisać."},
+es:{err:"Algo salió mal. Inténtalo de nuevo o contacta con soporte.",share:"Compartir certificado",home:"Inicio",search:"Buscar",rank:"Rankings",acq:"Comprar",cert:"Certificado",cur:"Custodio actual",uncl:"Sin reclamar",start:"Puja inicial",next:"Siguiente puja",btn:"Adquirir derechos de Custodio",glob:"Adquisiciones globales",ctry:"Países",sph:"@usuario o #0000001",nores:"Sin resultados.",form:"Antiguos Custodios de #0000000",noform:"Aún no hay antiguos custodios.",handle:"Tu @usuario",country:"País",prof:"URL del perfil (https://…)",cont:"Continuar",back:"Atrás",pay:"Pagar",dl:"Descargar PNG",nocert:"Aún no hay certificado.",saved:"Certificado emitido",pick:"Elige país",ranks:"Ranking de países",hold:"Si la descarga no empieza, mantén pulsada la imagen para guardarla."},
+de:{err:"Etwas ist schiefgelaufen. Bitte versuche es erneut oder kontaktiere den Support.",share:"Zertifikat teilen",home:"Start",search:"Suche",rank:"Rangliste",acq:"Kaufen",cert:"Zertifikat",cur:"Aktueller Kustos",uncl:"Unbeansprucht",start:"Startgebot",next:"Nächstes Gebot",btn:"Kustoden-Rechte erwerben",glob:"Weltweite Erwerbungen",ctry:"Länder",sph:"@Name oder #0000001",nores:"Keine Treffer.",form:"Frühere Kustoden von #0000000",noform:"Noch keine früheren Kustoden.",handle:"Dein @Name",country:"Land",prof:"Profil-URL (https://…)",cont:"Weiter",back:"Zurück",pay:"Bezahlen",dl:"PNG laden",nocert:"Noch kein Zertifikat.",saved:"Zertifikat ausgestellt",pick:"Land wählen",ranks:"Länderranking",hold:"Startet der Download nicht, halte das Bild gedrückt, um es zu speichern."},
+fr:{err:"Une erreur est survenue. Réessaie ou contacte le support.",share:"Partager le certificat",home:"Accueil",search:"Recherche",rank:"Classements",acq:"Acheter",cert:"Certificat",cur:"Conservateur actuel",uncl:"Non réclamé",start:"Mise de départ",next:"Prochaine mise",btn:"Acquérir les droits de Conservateur",glob:"Acquisitions mondiales",ctry:"Pays",sph:"@pseudo ou #0000001",nores:"Aucun résultat.",form:"Anciens Conservateurs de #0000000",noform:"Pas encore d’anciens conservateurs.",handle:"Ton @pseudo",country:"Pays",prof:"URL du profil (https://…)",cont:"Continuer",back:"Retour",pay:"Payer",dl:"Télécharger le PNG",nocert:"Pas encore de certificat.",saved:"Certificat émis",pick:"Choisir un pays",ranks:"Classement des pays",hold:"Si le téléchargement ne démarre pas, appuie longuement sur l’image pour l’enregistrer."}};
+const LEG={tos:["Terms of Service","1 DOLLAR NOTHING sells numbered digital certificates that represent nothing beyond the record of acquisition. Each certificate is a commemorative artwork, carries no financial value, no resale guarantee and no ownership of any asset. Custodian status of Edition #0000000 lasts until another buyer acquires it at a higher price. Names, handles and links you submit must be lawful and must not infringe the rights of others; we may remove content that does."+MOD],pp:["Privacy Policy","We store only the handle, country and optional profile URL you submit, and the acquisition record, so that we can display rankings and certificates. We do not sell personal data. Payments are handled by third-party processors who receive the data needed to complete a purchase. You may request deletion of your record at any time by writing to "+SUPPORT_EMAIL+"."+MOD],rp:["Refund Policy","Because certificates are issued instantly and are digital, all sales are final. If you were charged in error or received a duplicate charge, contact us at "+SUPPORT_EMAIL+" within 14 days and we will refund the affected payment."]};
 const PRICE={std:1,col:3,arc:5};
 const NAME={std:"Standard Edition",col:"Collector Edition",arc:"Archival Edition",cus:"Custodian #0000000"};
 const KEY="d1n_v1";
 let S={cusPrice:1,cus:null,former:[],next:1,buys:[],counts:{},last:null};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(SUPABASE_URL&&SUPABASE_ANON_KEY)S=Object.assign(S,{cusPrice:1,cus:null,former:[],next:1,buys:[],counts:{}});
 const save=()=>{try{const c=Object.assign({},S);localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
-let lang=(navigator.language||"en").slice(0,2).toLowerCase();if(!T[lang])lang="en";
-try{const l=localStorage.getItem("d1n_lang");if(T[l])lang=l}catch(e){}
-const t=k=>T[lang][k]||T.en[k]||k;
+let lang=(navigator.language||"en").slice(0,2).toLowerCase();if(!I18N[lang])lang="en";
+try{const l=localStorage.getItem("d1n_lang");if(I18N[l])lang=l}catch(e){}
+const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
 // countries
@@ -92,6 +100,26 @@ const cname=(c,l)=>{try{return new Intl.DisplayNames([l||lang],{type:"region"}).
 const safeUrl=u=>{try{const x=new URL(u);return/^https?:$/.test(x.protocol)?x.href:""}catch(e){return""}};
 const nh=h=>{h=String(h||"").replace(/\s+/g,"").replace(/^@+/,"").slice(0,24);return h?"@"+h:""};
 const pad=n=>String(n).padStart(7,"0");
+// Supabase (REST, no libraries)
+const DB=!!(SUPABASE_URL&&SUPABASE_ANON_KEY);
+const TK={std:"standard",col:"collector",arc:"archival",cus:"custodian"},KT={standard:"std",collector:"col",archival:"arc",custodian:"cus"};
+const HD=()=>({apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"});
+function applyRows(rows){
+ const n={cusPrice:1,cus:null,former:[],next:1,buys:[],counts:{}},cs=[];
+ rows.forEach(r=>{const tier=KT[r.tier]||"std",o={num:pad(r.num),tier,handle:r.handle,cc:r.country,price:Number(r.price),url:r.url||""};
+  n.buys.push(o);n.counts[o.cc]=(n.counts[o.cc]||0)+1;
+  if(tier==="cus")cs.push(o);else n.next=Math.max(n.next,r.num+1)});
+ if(cs.length){n.cus=cs[cs.length-1];n.former=cs.slice(0,-1);n.cusPrice=n.cus.price+1}
+ Object.assign(S,n)}
+async function loadDB(){if(!DB)return false;try{const r=await fetch(API+"/rest/v1/acquisitions?select=num,tier,handle,country,url,price&order=id.asc&limit=10000",{headers:HD()});if(r.ok){applyRows(await r.json());return true}}catch(e){}return false}
+async function dbInsert(o){const r=await fetch(API+"/rest/v1/acquisitions",{method:"POST",headers:Object.assign(HD(),{Prefer:"return=representation"}),body:JSON.stringify({tier:TK[o.tier],handle:o.handle,country:o.cc,url:o.url||null,price:o.price})});if(!r.ok)throw 0;return (await r.json())[0]}
+async function shareCert(c){
+ const url="https://"+SITE_DOMAIN.toLowerCase(),text="I just acquired a certificate of nothing. "+SITE_DOMAIN;
+ try{const b=atob(c.img.split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  const f=new File([u],c.name,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text,url});
+  else if(navigator.share)await navigator.share({text,url});
+  else await navigator.clipboard.writeText(text+" "+url)}catch(e){}}
 let page="home";
 // chrome
 function chrome(){
@@ -132,8 +160,8 @@ function render(){
   m.innerHTML=`<div class="card"><div class="grid3" style="margin:0;grid-template-columns:1fr 1fr"><button class="ed" data-o="std"><div class="n">$1</div><small>Standard</small></button><button class="ed col" data-o="col"><div class="n">$3</div><small>Collector</small></button><button class="ed arc" data-o="arc"><div class="n">$5</div><small>Archival</small></button><button class="ed" data-o="cus"><div class="n">$${S.cusPrice}</div><small>Custodian #0000000</small></button></div></div>`;
  }
  if(page==="cert"){
-  m.innerHTML=`<div class="card">${S.last?`<img class="certimg" src="${S.last.img}" alt="Certificate"><button class="btn" id="dl">${t("dl")}</button><p class="mut" style="margin-top:8px">${t("hold")}</p>`:`<p class="mut">${t("nocert")}</p>`}</div>`;
-  const d=$("#dl");if(d)d.onclick=()=>dlPNG(S.last.img,S.last.name);
+  m.innerHTML=`<div class="card">${S.last?`<img class="certimg" src="${S.last.img}" alt="Certificate"><div style="display:flex;gap:8px"><button class="btn" id="dl">${t("dl")}</button><button class="btn ghost" id="sh">${t("share")}</button></div><p class="mut" style="margin-top:8px">${t("hold")}</p>`:`<p class="mut">${t("nocert")}</p>`}</div>`;
+  const d=$("#dl");if(d){d.onclick=()=>dlPNG(S.last.img,S.last.name);$("#sh").onclick=()=>shareCert(S.last)}
  }
 }
 const row=b=>`<div class="row"><span>${flag(b.cc)} <b>${esc(b.handle)}</b><br><span class="mut">${NAME[b.tier]}</span></span><b>#${pad(b.num)}</b></div>`;
@@ -160,8 +188,9 @@ function drawCert(cv,o){
  x.fillStyle=mu;x.font="400 34px Helvetica,Arial,sans-serif";
  x.fillText(o.cc?cname(o.cc,"en")+" ("+o.cc+")":"—",W/2,1050);
  if(o.tier==="cus"&&o.url){let u=o.url.replace(/^https?:\/\//,"");if(u.length>44)u=u.slice(0,43)+"…";x.fillStyle=dark?"#9fb3a2":"#5C6B5E";x.fillText(u,W/2,1105)}
- x.fillStyle=mu;x.font="400 26px Helvetica,Arial,sans-serif";x.fillText(o.date,W/2,1215);
- x.font="italic 26px Georgia,serif";x.fillText("Nothing, authenticated.",W/2,1260);
+ x.fillStyle=mu;x.font="400 26px Helvetica,Arial,sans-serif";x.fillText(o.date,W/2,1160);
+ x.font="italic 26px Georgia,serif";x.fillText("Nothing, authenticated.",W/2,1205);
+ x.font="600 24px Helvetica,Arial,sans-serif";try{x.letterSpacing="5px"}catch(e){}x.fillText(SITE_DOMAIN,W/2,1248);try{x.letterSpacing="0px"}catch(e){}
 }
 // modal
 let M=null;
@@ -172,8 +201,8 @@ function drawModal(){
  const sh=$("#sheet"),o=cur();$("#ov").classList.add("show");
  const tabs=["std","col","arc","cus"].map(k=>`<button class="${M.tier===k?"on":""}" data-m="${k}">$${k==="cus"?S.cusPrice+"★".slice(0,0):PRICE[k]}${k==="cus"?" ∅":""}</button>`).join("");
  if(M.done){
-  sh.innerHTML=`<button class="x" data-c="1">×</button><div class="lbl">${t("saved")}</div><h2>#${M.done.num}</h2><img class="certimg" src="${M.done.img}" alt="Certificate"><button class="btn" id="dl2">${t("dl")}</button><p class="mut" style="margin-top:8px">${t("hold")}</p>`;
-  $("#dl2").onclick=()=>dlPNG(M.done.img,M.done.name);return}
+  sh.innerHTML=`<button class="x" data-c="1">×</button><div class="lbl">${t("saved")}</div><h2>#${M.done.num}</h2><img class="certimg" src="${M.done.img}" alt="Certificate"><div style="display:flex;gap:8px"><button class="btn" id="dl2">${t("dl")}</button><button class="btn ghost" id="sh2">${t("share")}</button></div><p class="mut" style="margin-top:8px">${t("hold")}</p>`;
+  $("#dl2").onclick=()=>dlPNG(M.done.img,M.done.name);$("#sh2").onclick=()=>shareCert(M.done);return}
  const ok=o.handle.length>1&&o.cc&&(M.tier!=="cus"||o.url);
  if(M.step===1){
   sh.innerHTML=`<button class="x" data-c="1">×</button><div class="lbl">${NAME[M.tier]}</div><div class="tabs">${tabs}</div>
@@ -186,16 +215,25 @@ function drawModal(){
   const fu=$("#fu");if(fu)fu.oninput=e=>{M.url=e.target.value;upd()};
   $("#go").onclick=()=>{M.step=2;drawModal()};
  }else{
-  const link=PAYMENT_LINKS[M.tier];
+  const link=PAYMENT_LINKS[TK[M.tier]];
   sh.innerHTML=`<button class="x" data-c="1">×</button><div class="lbl">${NAME[M.tier]}</div><h2>$${o.price}</h2><p class="mut">${esc(o.handle)} · ${flag(o.cc)} ${esc(cname(o.cc,"en"))}</p><canvas id="cv"></canvas>
   <button class="btn" id="pay">${t("pay")} — $${o.price}</button><button class="btn ghost" id="bk">${t("back")}</button>`;
   drawCert($("#cv"),o);
   $("#bk").onclick=()=>{M.step=1;drawModal()};
-  $("#pay").onclick=()=>{if(link){window.open(link,"_blank","noopener");}issue()};
+  $("#pay").onclick=()=>{if(!link){issue();return}let ok=1;try{localStorage.setItem("pending_order",JSON.stringify({handle:o.handle,country:o.cc,tier:TK[M.tier],url:o.url}))}catch(e){ok=0}if(!ok){$("#sheet").insertAdjacentHTML("beforeend",`<p class="mut" style="margin-top:10px;color:#a33">${t("err")}</p>`);return}location.href=link};
  }
 }
 function upd(){const o=cur();drawCert($("#cv"),o);const ok=o.handle.length>1&&o.cc&&(M.tier!=="cus"||o.url);$("#go").disabled=!ok}
-function issue(){
+async function issue(){
+ const b=$("#pay");if(b)b.disabled=true;
+ if(!DB){issueLocal();return}
+ const o=cur();
+ try{const r=await dbInsert(o);o.num=pad(r.num);o.price=Number(r.price);await loadDB()}
+ catch(e){$("#sheet").insertAdjacentHTML("beforeend",`<p class="mut" style="margin-top:10px;color:#a33">${t("err")}</p>`);if(b)b.disabled=false;return}
+ finalize(o)
+}
+function finalize(o){const cv=document.createElement("canvas");drawCert(cv,o);const img=cv.toDataURL("image/png");S.last={img,name:"1dollarnothing-"+o.num+".png"};save();M.done={num:o.num,img,name:S.last.name};drawModal();render()}
+function issueLocal(){
  const o=cur(),cv=document.createElement("canvas");
  if(M.tier==="cus"){if(S.cus)S.former.push(Object.assign({},S.cus));S.cus={handle:o.handle,cc:o.cc,url:o.url,price:o.price};S.cusPrice=o.price+1}
  else S.next++;
@@ -207,7 +245,7 @@ function issue(){
  drawModal();render();
 }
 function dlPNG(url,name){try{const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}}
-function legal(k){const[h,b]=LEG[k];$("#sheet").innerHTML=`<button class="x" data-c="1">×</button><h2>${h}</h2><div class="legaltxt"><p>${b}</p><p>Last updated: 2026. Contact: support@1dollarnothing.example</p></div>`;$("#ov").classList.add("show");M=null}
+function legal(k){const[h,b]=LEG[k];$("#sheet").innerHTML=`<button class="x" data-c="1">×</button><h2>${h}</h2><div class="legaltxt"><p>${b}</p><p>${SITE_DOMAIN} · <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p></div>`;$("#ov").classList.add("show");M=null}
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-g]");if(g){lang=g.dataset.g;try{localStorage.setItem("d1n_lang",lang)}catch(x){}render();return}
  const p=e.target.closest("[data-p]");if(p){page=p.dataset.p;render();scrollTo(0,0);return}
@@ -217,6 +255,14 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-c]")||e.target.id==="ov"){$("#ov").classList.remove("show");M=null}
 });
 render();
+(async()=>{
+ if(DB){await loadDB();render();setInterval(async()=>{if(!M&&await loadDB()&&page!=="search")render()},30000)}
+ if(new URLSearchParams(location.search).get("paid")==="1"){
+  let p=null;try{p=JSON.parse(localStorage.getItem("pending_order")||"null");localStorage.removeItem("pending_order")}catch(e){}
+  try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
+  if(p&&p.handle&&p.country&&KT[p.tier]){M={tier:KT[p.tier],handle:p.handle,cc:p.country,url:p.url||"",step:2,done:null};drawModal();await issue()}
+ }
+})();
 </script>
 </body>
 </html>
