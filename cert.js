@@ -52,7 +52,6 @@ window.CERT_ENGINE = (function () {
     const P = PALETTES[tier] || PALETTES.standard;
     const domain = (window.APP_CONFIG && window.APP_CONFIG.SITE_DOMAIN) || "1DOLLARNOTHING.COM";
 
-    // Metallic multi-stop background
     const g = ctx.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, P.bg1);
     g.addColorStop(0.45, P.bg2);
@@ -61,14 +60,12 @@ window.CERT_ENGINE = (function () {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
-    // Radial specular highlight
     const sheen = ctx.createRadialGradient(W * 0.28, H * 0.2, 40, W * 0.5, H * 0.5, W * 0.9);
     sheen.addColorStop(0, P.dark ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.68)");
     sheen.addColorStop(1, "rgba(255,255,255,0)");
     ctx.fillStyle = sheen;
     ctx.fillRect(0, 0, W, H);
 
-    // Guilloche rosette watermark
     ctx.save();
     ctx.translate(W / 2, H * 0.53);
     ctx.strokeStyle = P.dark ? "rgba(255,255,255,0.045)" : "rgba(0,0,0,0.045)";
@@ -81,7 +78,6 @@ window.CERT_ENGINE = (function () {
     }
     ctx.restore();
 
-    // Double engraved frame & corner rivets
     ctx.strokeStyle = P.rim;
     ctx.lineWidth = 4;
     ctx.strokeRect(46, 46, W - 92, H - 92);
@@ -95,7 +91,6 @@ window.CERT_ENGINE = (function () {
       ctx.fill();
     });
 
-    // Header
     ctx.textAlign = "center";
     ctx.fillStyle = P.sub;
     ctx.font = "700 22px Inter,sans-serif";
@@ -106,7 +101,6 @@ window.CERT_ENGINE = (function () {
     ctx.font = "700 20px Inter,sans-serif";
     ctx.fillText("— " + t(tierKey) + " —", W / 2, 185);
 
-    // 3D Embossed Null Symbol
     const ny = 350, nr = 76;
     ctx.save();
     ctx.shadowColor = P.dark ? "rgba(0,0,0,0.85)" : "rgba(0,0,0,0.24)";
@@ -129,18 +123,15 @@ window.CERT_ENGINE = (function () {
     ctx.arc(W / 2 - 1.5, ny - 1.5, nr, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Main Certificate Title
     ctx.fillStyle = P.ink;
     ctx.font = "400 54px Georgia,serif";
     const mainTitle = tier === "custodian" ? t("c_cur") : tier === "former" ? t("c_ex") : t("c_sub");
     ctx.fillText(mainTitle, W / 2, 510);
 
-    // Serial Number
     ctx.fillStyle = P.sub;
     ctx.font = "700 32px Georgia,serif";
     ctx.fillText(serialText(rec), W / 2, 572);
 
-    // Divider
     ctx.strokeStyle = P.rim;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -148,7 +139,6 @@ window.CERT_ENGINE = (function () {
     ctx.lineTo(W - 220, 618);
     ctx.stroke();
 
-    // Holder Handle & Country
     const ci = cInfo(rec.country);
     ctx.fillStyle = P.ink;
     ctx.font = "700 52px Inter,sans-serif";
@@ -159,7 +149,6 @@ window.CERT_ENGINE = (function () {
     ctx.font = "600 24px Inter,sans-serif";
     ctx.fillText(ci[2].toUpperCase() + "  •  $" + Number(rec.amount || 1) + " USD", W / 2, 772);
 
-    // Manifesto or Motto
     if (rec.manifesto) {
       ctx.fillStyle = P.ink;
       ctx.font = "italic 28px Georgia,serif";
@@ -185,7 +174,6 @@ window.CERT_ENGINE = (function () {
       ctx.fillText("“" + t("mh") + "”", W / 2, 885);
     }
 
-    // 3D Raised Seal Medallion
     const sy = 1145, sr = 82;
     ctx.save();
     ctx.shadowColor = P.dark ? "rgba(0,0,0,0.85)" : "rgba(0,0,0,0.28)";
@@ -213,7 +201,6 @@ window.CERT_ENGINE = (function () {
     ctx.font = "700 15px Inter,sans-serif";
     ctx.fillText("VERIFIED", W / 2, sy + 24);
 
-    // Footer Date & Verification Hash
     const dt = (rec.created_at ? new Date(rec.created_at) : new Date()).toISOString().slice(0, 10);
     ctx.fillStyle = P.sub;
     ctx.font = "600 20px Inter,sans-serif";
