@@ -10,150 +10,57 @@
 <link rel="preconnect" href="https://googleapis.com">
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{
-  --bg:#F8F7F4;--card:#FFFFFF;--line:#E4E2DD;--ink:#1C1B19;--mut:#6F6C65;--acc:#5C6B5E;
-  --chip-bg:#FFFFFF;--inp-bg:#FFFFFF;--nav-bg:rgba(248,247,244,.94);--dis-bg:#E4E2DD;--dis-ink:#8A867E;
-}
-:root[data-th="dark"]{
-  color-scheme:dark;
-  --bg:#111113;--card:#1A1A1E;--line:#2E2E34;--ink:#F2F2F5;--mut:#A0A0AA;--acc:#8FA392;
-  --chip-bg:#222228;--inp-bg:#16161A;--nav-bg:rgba(17,17,19,.94);--dis-bg:#2C2C32;--dis-ink:#7A7A85;
-}
+:root{--bg:#F8F7F4;--card:#fff;--line:#E4E2DD;--ink:#1C1B19;--mut:#6F6C65;--acc:#5C6B5E;--chip:#fff;--inp:#fff;--nav:rgba(248,247,244,.94);--dis:#E4E2DD;--disi:#8A867E}
+:root[data-th="dark"]{color-scheme:dark;--bg:#111113;--card:#1A1A1E;--line:#2E2E34;--ink:#F2F2F5;--mut:#A0A0AA;--acc:#8FA392;--chip:#222228;--inp:#16161A;--nav:rgba(17,17,19,.94);--dis:#2C2C32;--disi:#7A7A85}
 *{box-sizing:border-box;margin:0}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{
-  background:var(--bg);color:var(--ink);
-  font:15px/1.45 Inter,system-ui,-apple-system,sans-serif;
-  display:flex;justify-content:center;
-  padding-top:env(safe-area-inset-top,0px);
-}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,sans-serif;display:flex;justify-content:center;padding-top:env(safe-area-inset-top,0px)}
 #app{width:100%;max-width:440px;padding:14px 14px 104px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
-.logo{
-  display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;
-  font-weight:700;cursor:pointer;background:none;border:0;color:var(--ink);padding:4px 0;
-}
+.logo{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;font-weight:700;cursor:pointer;background:none;border:0;color:var(--ink);padding:4px 0}
 .nul{width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;position:relative;display:inline-block;flex:none}
 .nul:after{content:"";position:absolute;left:50%;top:-4px;width:2px;height:calc(100% + 8px);background:var(--ink);transform:translateX(-50%) rotate(40deg)}
 .ctrls{display:flex;align-items:center;gap:6px}
-.ctrls select,.ctrls button{
-  background:var(--card);color:var(--ink);border:1px solid var(--line);
-  border-radius:10px;padding:6px 8px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;margin:0;width:auto;
-}
-.tick{
-  font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);
-  border-radius:12px;padding:8px 12px;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
+.ctrls select,.ctrls button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;margin:0;width:auto}
+.tick{font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
 .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
-h2{font:400 25px/1.18 Georgia,"Times New Roman",serif;margin:6px 0}
+h2{font:400 25px/1.18 Georgia,serif;margin:6px 0}
 .mut{color:var(--mut);font-size:13px}
-.btn{
-  display:block;width:100%;background:var(--ink);color:var(--bg);border:0;border-radius:12px;
-  padding:14px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px;text-align:center;
-}
-.btn:active{opacity:.86}
-.btn:disabled{background:var(--dis-bg);color:var(--dis-ink);cursor:not-allowed;opacity:1}
-.back{
-  display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);
-  border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;
-  font-weight:600;cursor:pointer;margin-bottom:12px;
-}
-.plat{
-  background:linear-gradient(135deg,#F7F8FC,#E3E8F8 30%,#FBF3FF 52%,#DFEAF5 75%,#F4F6FB);
-  border-color:#AAB6E0;color:#1C1B19;
-}
-.plat .lbl,.plat .mut{color:#4D535B}
-.plat a{color:#2E3F85;font-weight:600}
-.plbtn{background:linear-gradient(135deg,#3A3D42,#1C1B19);color:#FFFFFF}
-.cust{display:flex;gap:12px;align-items:center;margin:8px 0}
-.cust .flag{font-size:32px}
+.btn{display:block;width:100%;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:14px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px;text-align:center}
+.btn:active{opacity:.86}.btn:disabled{background:var(--dis);color:var(--disi);cursor:not-allowed}
+.back{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:12px}
+.plat{background:linear-gradient(135deg,#F7F8FC,#E3E8F8 30%,#FBF3FF 52%,#DFEAF5 75%,#F4F6FB);border-color:#AAB6E0;color:#1C1B19}
+.plat .lbl,.plat .mut{color:#4D535B}.plat a{color:#2E3F85;font-weight:600}
+.plbtn{background:linear-gradient(135deg,#3A3D42,#1C1B19);color:#fff}
+.cust{display:flex;gap:12px;align-items:center;margin:8px 0}.cust .flag{font-size:32px}
 .mf{font:italic 15px Georgia,serif;margin:8px 0 2px;color:#1C1B19}
-.rules{margin-top:16px;padding-top:12px;border-top:1px solid rgba(28,27,25,.16);font-size:12.5px;color:#2B2F36}
-.rules p{margin:8px 0}
+.rules{margin-top:16px;padding-top:12px;border-top:1px solid rgba(28,27,25,.16);font-size:12.5px;color:#2B2F36}.rules p{margin:8px 0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
-.stat .n{font:400 20px Georgia,serif}
-.stat small{display:block;font-size:10px;color:var(--mut);margin-top:3px}
-.ed{
-  border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;
-  cursor:pointer;font:inherit;color:#1C1B19;display:flex;flex-direction:column;justify-content:space-between;
-}
-.ed .nm{font-size:11px;font-weight:700;line-height:1.25}
-.ed small{display:block;font-size:10px;color:#4F4F55;margin-top:2px}
-.ed .n{font:400 24px Georgia,serif;margin:8px 0 4px}
-.ed .ds{font-size:10px;line-height:1.35;color:#3E3E44}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}.stat .n{font:400 20px Georgia,serif}.stat small{display:block;font-size:10px;color:var(--mut);margin-top:3px}
+.ed{border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;font:inherit;color:#1C1B19;display:flex;flex-direction:column;justify-content:space-between}
+.ed .nm{font-size:11px;font-weight:700;line-height:1.25}.ed small{display:block;font-size:10px;color:#4F4F55;margin-top:2px}.ed .n{font:400 24px Georgia,serif;margin:8px 0 4px}.ed .ds{font-size:10px;line-height:1.35;color:#3E3E44}
 .ed.sv{background:linear-gradient(160deg,#F5F6F8,#CFD4DA);border-color:#9AA1AA}
 .ed.col{background:linear-gradient(160deg,#FBF3D9,#DEC278);border-color:#B8933A;border-width:2px}
-.ed.arc{background:linear-gradient(160deg,#FFFFFF,#C7CED6);border-color:#7F8A96}
-.man{background:transparent;border-style:dashed}
-.man h2{font-size:21px;margin:0 0 8px}
-.strip{display:flex;gap:8px;overflow-x:auto;margin:12px -4px 0;padding:4px;scrollbar-width:thin}
-.chip{
-  flex:none;border:1px solid var(--line);border-radius:12px;padding:6px 10px;
-  text-align:center;min-width:50px;background:var(--chip-bg);color:var(--ink);
-}
-.chip span{font-size:20px;display:block}
-.chip b{font-size:12px;display:block;margin-top:2px}
-.obs{background:#0C0C0E;color:#E3E5E8;border-color:#2A2A2E}
-.obs .lbl,.obs .mut{color:#9AA0A8}
-.obs .row{border-color:#26262B}
-.row{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:11px 0;border-bottom:1px solid var(--line);
-}
-.row:last-child{border:0}
-.regitem{cursor:pointer}
-.regitem:active{opacity:.7}
-input,select{
-  width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;
-  font:inherit;background:var(--inp-bg);color:var(--ink);margin-top:6px;
-}
+.ed.arc{background:linear-gradient(160deg,#fff,#C7CED6);border-color:#7F8A96}
+.man{background:transparent;border-style:dashed}.man h2{font-size:21px;margin:0 0 8px}
+.strip{display:flex;gap:8px;overflow-x:auto;margin:12px -4px 0;padding:4px}
+.chip{flex:none;border:1px solid var(--line);border-radius:12px;padding:6px 10px;text-align:center;min-width:50px;background:var(--chip);color:var(--ink)}.chip span{font-size:20px;display:block}.chip b{font-size:12px;display:block;margin-top:2px}
+.obs{background:#0C0C0E;color:#E3E5E8;border-color:#2A2A2E}.obs .lbl,.obs .mut{color:#9AA0A8}.obs .row{border-color:#26262B}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.regitem{cursor:pointer}.regitem:active{opacity:.7}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--inp);color:var(--ink);margin-top:6px}
 .fld{margin-top:10px}
-.agree{
-  display:flex;gap:10px;align-items:flex-start;margin-top:14px;
-  font-size:12px;line-height:1.4;color:var(--mut);cursor:pointer;
-}
-.agree input{width:18px;height:18px;padding:0;margin:2px 0 0;flex:none;accent-color:var(--acc)}
-.vault{background:#121215;padding:12px;border-radius:14px;margin-top:10px;border:1px solid #2A2A30}
-.certimg{width:100%;height:auto;border-radius:8px;display:block}
-.sh{display:flex;gap:8px;margin-top:10px}
-.sh a{
-  flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);
-  border-radius:10px;font-size:13px;text-decoration:none;color:var(--ink);font-weight:600;
-}
-.legal{text-align:center;font-size:12px;color:var(--mut);margin-top:18px}
-.legal a{margin:0 6px;cursor:pointer;text-decoration:underline;color:var(--mut)}
-.nav{
-  position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;
-  background:var(--nav-bg);backdrop-filter:blur(12px);border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom,0px);z-index:10;
-}
-.nav div{width:100%;max-width:440px;display:flex}
-.nav button{
-  flex:1;background:none;border:0;padding:9px 0 8px;font:inherit;
-  font-size:10px;color:var(--mut);cursor:pointer;
-}
-.nav button i{display:block;font-style:normal;font-size:19px;line-height:1.15}
-.nav button.on{color:var(--ink);font-weight:700}
-.ov{
-  position:fixed;inset:0;background:rgba(0,0,0,.58);display:none;
-  align-items:flex-end;justify-content:center;z-index:30;
-}
-.ov.show{display:flex}
-.sheet{
-  background:var(--bg);color:var(--ink);width:100%;max-width:440px;max-height:92%;
-  overflow:auto;border-radius:20px 20px 0 0;border-top:1px solid var(--line);
-  padding:16px 16px calc(36px + env(safe-area-inset-bottom,0px));
-}
-.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.x{background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink);line-height:1}
-.legaltxt{font-size:13px;line-height:1.55;color:var(--ink)}
-.legaltxt p{margin:10px 0}
-.notice{
-  background:var(--card);border:1px solid var(--line);border-radius:10px;
-  padding:10px 12px;font-size:12.5px;color:var(--mut);margin-bottom:10px;
-}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:12px;line-height:1.4;color:var(--mut);cursor:pointer}.agree input{width:18px;height:18px;padding:0;margin:2px 0 0;flex:none;accent-color:var(--acc)}
+.vault{background:#121215;padding:12px;border-radius:14px;margin-top:10px;border:1px solid #2A2A30}.certimg{width:100%;height:auto;border-radius:8px;display:block}
+.sh{display:flex;gap:8px;margin-top:10px}.sh a{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:10px;font-size:13px;text-decoration:none;color:var(--ink);font-weight:600}
+.legal{text-align:center;font-size:12px;color:var(--mut);margin-top:18px}.legal a{margin:0 6px;cursor:pointer;text-decoration:underline;color:var(--mut)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--nav);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+.nav div{width:100%;max-width:440px;display:flex}.nav button{flex:1;background:none;border:0;padding:9px 0 8px;font:inherit;font-size:10px;color:var(--mut);cursor:pointer}.nav button i{display:block;font-style:normal;font-size:19px;line-height:1.15}.nav button.on{color:var(--ink);font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.58);display:none;align-items:flex-end;justify-content:center;z-index:30}.ov.show{display:flex}
+.sheet{background:var(--bg);color:var(--ink);width:100%;max-width:440px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:16px 16px calc(36px + env(safe-area-inset-bottom,0px))}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.x{background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink);line-height:1}
+.legaltxt{font-size:13px;line-height:1.55;color:var(--ink)}.legaltxt p{margin:10px 0}
+.notice{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--mut);margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -168,259 +75,32 @@ input,select{
 <nav class="nav"><div id="nav"></div></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 
-<script src="i18n.js"></script>
-<script src="cert.js"></script>
 <script>
-(function () {
-  const CFG = window.APP_CONFIG;
-  const I18N = window.I18N;
-  const COUNTRIES = window.COUNTRIES;
-  const CE = window.CERT_ENGINE;
-  const API = CFG.SUPABASE_URL;
-  const KEY = CFG.SUPABASE_ANON_KEY;
+const CFG={
+  DOMAIN:"1DOLLARNOTHING.COM",
+  API:"https://supabase.co",
+  KEY:"sb_publishable_1wjOmxnTtRFdAjfRD5hxhg_QVpMxO9f",
+  LINKS:{standard:"",collector:"",archival:"",custodian:""}
+};
 
-  const EDITIONS = {
-    standard: { id: "standard", price: 1, cls: "sv", n: 1 },
-    collector: { id: "collector", price: 3, cls: "col", n: 3 },
-    archival: { id: "archival", price: 5, cls: "arc", n: 5 }
-  };
+const COUNTRIES=[
+  ["PL","🇵🇱","Poland"],["US","🇺🇸","United States"],["GB","🇬🇧","United Kingdom"],["DE","🇩🇪","Germany"],
+  ["FR","🇫🇷","France"],["ES","🇪🇸","Spain"],["IT","🇮🇹","Italy"],["NL","🇳🇱","Netherlands"],
+  ["SE","🇸🇪","Sweden"],["NO","🇳🇴","Norway"],["CH","🇨🇭","Switzerland"],["AT","🇦🇹","Austria"],
+  ["CA","🇨🇦","Canada"],["BR","🇧🇷","Brazil"],["MX","🇲🇽","Mexico"],["AR","🇦🇷","Argentina"],
+  ["JP","🇯🇵","Japan"],["KR","🇰🇷","South Korea"],["CN","🇨🇳","China"],["TW","🇹🇼","Taiwan"],
+  ["HK","🇭🇰","Hong Kong"],["SG","🇸🇬","Singapore"],["IN","🇮🇳","India"],["AU","🇦🇺","Australia"],
+  ["NZ","🇳🇿","New Zealand"],["AE","🇦🇪","United Arab Emirates"],["SA","🇸🇦","Saudi Arabia"],["TR","🇹🇷","Turkey"],
+  ["UA","🇺🇦","Ukraine"],["CZ","🇨🇿","Czechia"],["PT","🇵🇹","Portugal"],["IE","🇮🇪","Ireland"]
+];
 
-  const st = {
-    lang: localStorage.getItem("1dn_lang") || "en",
-    th: localStorage.getItem("1dn_th") || "light",
-    page: "home",
-    q: "",
-    records: [],
-    my: JSON.parse(localStorage.getItem("1dn_my") || "null")
-  };
-  if (!I18N[st.lang]) st.lang = "en";
-
-  const $ = s => document.querySelector(s);
-  const t = k => (I18N[st.lang] && I18N[st.lang][k]) || I18N.en[k] || k;
-  const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-
-  function cleanUrl(u) {
-    if (!u) return "";
-    u = u.trim();
-    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
-    try {
-      const p = new URL(u);
-      return (p.protocol === "http:" || p.protocol === "https:") ? p.href : "";
-    } catch (e) {
-      return "";
-    }
-  }
-
-  function applyTheme() {
-    document.documentElement.dataset.th = st.th;
-    document.documentElement.lang = st.lang;
-    document.documentElement.dir = st.lang === "ar" ? "rtl" : "ltr";
-  }
-
-  async function loadDB() {
-    if (!API || !KEY) return;
-    try {
-      const r = await fetch(API + "/rest/v1/certificates?select=*&order=created_at.desc&limit=500", {
-        headers: { apikey: KEY }
-      });
-      if (r.ok) {
-        const rows = await r.json();
-        if (Array.isArray(rows)) st.records = rows;
-      }
-    } catch (e) {}
-  }
-
-  async function dbInsert(rec) {
-    if (!API || !KEY) return rec;
-    const r = await fetch(API + "/rest/v1/certificates", {
-      method: "POST",
-      headers: {
-        apikey: KEY,
-        "Content-Type": "application/json",
-        Prefer: "return=representation"
-      },
-      body: JSON.stringify(rec)
-    });
-    if (!r.ok) throw new Error("DB_INSERT_FAILED");
-    const rows = await r.json();
-    return rows[0] || rec;
-  }
-
-  function getStats() {
-    const std = st.records.filter(r => r.tier !== "custodian" && r.tier !== "former");
-    const curs = st.records.filter(r => r.tier === "custodian").sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
-    const cur = curs[0] || null;
-    const former = st.records.filter(r => r.tier === "former");
-    const totalUsd = st.records.reduce((s, r) => s + (Number(r.amount) || 0), 0);
-    const byCountry = {};
-    st.records.forEach(r => {
-      const c = r.country || "US";
-      if (!byCountry[c]) byCountry[c] = { code: c, count: 0, usd: 0 };
-      byCountry[c].count++;
-      byCountry[c].usd += (Number(r.amount) || 0);
-    });
-    const countries = Object.values(byCountry).sort((a, b) => b.usd - a.usd || b.count - a.count);
-    const top5 = [...st.records].sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0)).slice(0, 5);
-    const nextBid = cur ? (Number(cur.amount) || 0) + 1 : 10;
-    const maxNum = std.reduce((m, r) => Math.max(m, Number(r.num) || 0), 0);
-    const nextNum = Math.max(std.length, maxNum) + 1;
-    return { std, cur, former, totalUsd, countries, top5, nextBid, nextNum };
-  }
-
-  function openSheet(html) {
-    $("#sheet").innerHTML = html;
-    $("#ov").classList.add("show");
-  }
-  function closeSheet() {
-    $("#ov").classList.remove("show");
-  }
-  $("#ov").addEventListener("click", e => {
-    if (e.target.id === "ov") closeSheet();
-  });
-
-  function openCertModal(rec) {
-    openSheet(`
-      <div class="mhead"><b>${esc(CE.serialText(rec))}</b><button class="x" id="cx">×</button></div>
-      <div class="vault" id="vbox"></div>
-      <button class="btn" id="dlb">${esc(t("dl"))}</button>
-      <p class="mut" style="text-align:center;margin-top:8px;font-size:12px">${esc(t("hold"))}</p>
-    `);
-    $("#cx").onclick = closeSheet;
-    CE.renderPreview($("#vbox"), rec, t);
-    $("#dlb").onclick = () => CE.downloadPNG(rec, t);
-  }
-
-  function openLegal(type) {
-    const isPl = st.lang === "pl";
-    const doc = isPl ? window.LEGAL_COPY.pl : window.LEGAL_COPY.en;
-    const title = type === "priv" ? doc.priv_t : type === "ref" ? doc.ref_t : doc.terms_t;
-    const paras = type === "priv" ? doc.priv : type === "ref" ? doc.ref : doc.terms;
-    const notice = (!isPl && st.lang !== "en" && window.LEGAL_NOTICE[st.lang])
-      ? `<div class="notice">${esc(window.LEGAL_NOTICE[st.lang])}</div>`
-      : "";
-    openSheet(`
-      <div class="mhead"><b>${esc(title)}</b><button class="x" id="lx">×</button></div>
-      ${notice}
-      <div class="legaltxt">${paras.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-    `);
-    $("#lx").onclick = closeSheet;
-  }
-
-  function openBuyModal(tierId) {
-    const { nextBid, nextNum } = getStats();
-    const isCur = tierId === "custodian";
-    const ed = EDITIONS[tierId] || EDITIONS.standard;
-    const cOpts = COUNTRIES.map(c => `<option value="${c[0]}" ${c[0] === (st.my?.country || "PL") ? "selected" : ""}>${c[1]} ${c[2]}</option>`).join("");
-    openSheet(`
-      <div class="mhead"><b>${esc(isCur ? t("cn") : t("n" + ed.n))}</b><button class="x" id="bx">×</button></div>
-      <div class="fld"><label class="lbl">${esc(t("handle"))}</label><input id="f_h" maxlength="28" placeholder="@yourname" value="${esc(st.my?.handle || "")}"></div>
-      <div class="fld"><label class="lbl">${esc(t("country"))}</label><select id="f_c">${cOpts}</select></div>
-      <div class="fld"><label class="lbl">${esc(t("prof"))}</label><input id="f_u" placeholder="https://x.com" value="${esc(st.my?.url || "")}"></div>
-      ${isCur ? `
-        <div class="fld"><label class="lbl">USD ($)</label><input id="f_b" type="number" min="${nextBid}" step="1" value="${nextBid}" placeholder="${esc(t("bph").replace("{m}", nextBid))}"></div>
-        <div class="fld"><label class="lbl">${esc(t("mph"))}</label><input id="f_m" maxlength="140" placeholder="${esc(t("mph"))}"></div>
-      ` : ""}
-      <label class="agree"><input type="checkbox" id="f_ok"><span>${esc(t("agree"))}</span></label>
-      <button class="btn" id="f_go" disabled>${esc(t("pay"))} — $${isCur ? nextBid : ed.price}</button>
-    `);
-    $("#bx").onclick = closeSheet;
-    const ok = $("#f_ok"), go = $("#f_go"), bid = $("#f_b");
-    ok.onchange = () => { go.disabled = !ok.checked; };
-    if (bid) {
-      bid.oninput = () => {
-        const v = Math.max(nextBid, Math.floor(Number(bid.value) || nextBid));
-        go.textContent = t("pay") + " — $" + v;
-      };
-    }
-    go.onclick = async () => {
-      go.disabled = true;
-      let h = ($("#f_h").value || "").trim() || "@anonymous";
-      if (!h.startsWith("@")) h = "@" + h;
-      const country = $("#f_c").value || "US";
-      const url = cleanUrl($("#f_u").value);
-      const amount = isCur ? Math.max(nextBid, Math.floor(Number(bid.value) || nextBid)) : ed.price;
-      const manifesto = isCur ? ($("#f_m").value || "").trim().slice(0, 140) : "";
-      const pending = {
-        tier: isCur ? "custodian" : ed.id,
-        num: isCur ? 0 : nextNum,
-        handle: h,
-        country,
-        url,
-        amount,
-        manifesto
-      };
-      const link = CFG.PAYMENT_LINKS[pending.tier];
-      if (link) {
-        localStorage.setItem("1dn_pending", JSON.stringify(pending));
-        location.href = link;
-        return;
-      }
-      try {
-        const saved = await finalizePurchase(pending);
-        closeSheet();
-        st.page = "cert";
-        render();
-        openCertModal(saved);
-      } catch (e) {
-        alert(t("err"));
-        go.disabled = false;
-      }
-    };
-  }
-
-  async function finalizePurchase(pending) {
-    await loadDB();
-    const { cur, former, nextBid, nextNum } = getStats();
-    if (pending.tier === "custodian") {
-      if (Number(pending.amount) < nextBid) pending.amount = nextBid;
-      if (cur && cur.id && API && KEY) {
-        const exCode = "EX-" + String(former.length + 1).padStart(3, "0");
-        await fetch(API + "/rest/v1/certificates?id=eq." + encodeURIComponent(cur.id), {
-          method: "PATCH",
-          headers: { apikey: KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({ tier: "former", ex_code: exCode })
-        });
-      }
-      pending.num = 0;
-    } else {
-      pending.num = nextNum;
-    }
-    let saved = { ...pending, created_at: new Date().toISOString() };
-    if (API && KEY) saved = await dbInsert(pending);
-    st.my = saved;
-    localStorage.setItem("1dn_my", JSON.stringify(saved));
-    await loadDB();
-    if (!st.records.length) st.records = [saved];
-    return saved;
-  }
-
-  function renderChrome() {
-    const langs = ["en", "pl", "es", "de", "fr", "pt", "zh", "ja", "hi", "ar"];
-    $("#ctrls").innerHTML = `
-      <select id="lsel" aria-label="Language">${langs.map(l => `<option value="${l}" ${l === st.lang ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select>
-      <button id="thbtn" aria-label="Theme">${st.th === "dark" ? "☀️" : "🌙"}</button>
-    `;
-    $("#lsel").onchange = e => {
-      st.lang = e.target.value;
-      localStorage.setItem("1dn_lang", st.lang);
-      applyTheme();
-      render();
-    };
-    $("#thbtn").onclick = () => {
-      st.th = st.th === "dark" ? "light" : "dark";
-      localStorage.setItem("1dn_th", st.th);
-      applyTheme();
-      render();
-    };
-    $("#homeLogo").onclick = () => {
-      st.page = "home";
-      window.scrollTo(0, 0);
-      render();
-    };
-
-    const doc = st.lang === "pl" ? window.LEGAL_COPY.pl : window.LEGAL_COPY.en;
-    $("#fl").innerHTML = `<a data-lg="terms">${esc(doc.terms_t)}</a> · <a data-lg="priv">${esc(doc.priv_t)}</a> · <a data-lg="ref">${esc(doc.ref_t)}</a>`;
-    document.querySelectorAll("[data-lg]").forEach(a => a.onclick = () => openLegal(a.dataset.lg));
-
-    const items = [
-      ["home", "∅", t("home")],
+const I18N={
+  en:{
+    d1:"Your first deed of ownership to Nothing. Numbered certificate with ∅ in brushed silver.",
+    d3:"The exact same Nothing, in champagne gold. For those who can afford 3× more.",
+    d5:"The pinnacle of absurdity in pure metal. Mirror platinum edition.",
+    dc:"One title. One seat at the top. Assume Curator of Nothing for min. +$1.",
+    sx:"I just acquired my Certificate of Nothing. Can you top it?",
+    bph:"Your bid in $ (min. {m})",
+    mh:"Zero packages. Zero hidden features. One Certificate.",
+    mb:"We ship no goods and promise no miracles. You purchase the pure concept of Nothing — and the sole proof is your official, numbered Certificate.",
