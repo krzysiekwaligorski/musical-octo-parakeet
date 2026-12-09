@@ -213,3 +213,214 @@ input,select{
 
   function applyTheme() {
     document.documentElement.dataset.th = st.th;
+    document.documentElement.lang = st.lang;
+    document.documentElement.dir = st.lang === "ar" ? "rtl" : "ltr";
+  }
+
+  async function loadDB() {
+    if (!API || !KEY) return;
+    try {
+      const r = await fetch(API + "/rest/v1/certificates?select=*&order=created_at.desc&limit=500", {
+        headers: { apikey: KEY }
+      });
+      if (r.ok) {
+        const rows = await r.json();
+        if (Array.isArray(rows)) st.records = rows;
+      }
+    } catch (e) {}
+  }
+
+  async function dbInsert(rec) {
+    if (!API || !KEY) return rec;
+    const r = await fetch(API + "/rest/v1/certificates", {
+      method: "POST",
+      headers: {
+        apikey: KEY,
+        "Content-Type": "application/json",
+        Prefer: "return=representation"
+      },
+      body: JSON.stringify(rec)
+    });
+    if (!r.ok) throw new Error("DB_INSERT_FAILED");
+    const rows = await r.json();
+    return rows[0] || rec;
+  }
+
+  function getStats() {
+    const std = st.records.filter(r => r.tier !== "custodian" && r.tier !== "former");
+    const curs = st.records.filter(r => r.tier === "custodian").sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0));
+    const cur = curs[0] || null;
+    const former = st.records.filter(r => r.tier === "former");
+    const totalUsd = st.records.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    const byCountry = {};
+    st.records.forEach(r => {
+      const c = r.country || "US";
+      if (!byCountry[c]) byCountry[c] = { code: c, count: 0, usd: 0 };
+      byCountry[c].count++;
+      byCountry[c].usd += (Number(r.amount) || 0);
+    });
+    const countries = Object.values(byCountry).sort((a, b) => b.usd - a.usd || b.count - a.count);
+    const top5 = [...st.records].sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0)).slice(0, 5);
+    const nextBid = cur ? (Number(cur.amount) || 0) + 1 : 10;
+    const maxNum = std.reduce((m, r) => Math.max(m, Number(r.num) || 0), 0);
+    const nextNum = Math.max(std.length, maxNum) + 1;
+    return { std, cur, former, totalUsd, countries, top5, nextBid, nextNum };
+  }
+
+  function openSheet(html) {
+    $("#sheet").innerHTML = html;
+    $("#ov").classList.add("show");
+  }
+  function closeSheet() {
+    $("#ov").classList.remove("show");
+  }
+  $("#ov").addEventListener("click", e => {
+    if (e.target.id === "ov") closeSheet();
+  });
+
+  function openCertModal(rec) {
+    openSheet(`
+      <div class="mhead"><b>${esc(CE.serialText(rec))}</b><button class="x" id="cx">×</button></div>
+      <div class="vault" id="vbox"></div>
+      <button class="btn" id="dlb">${esc(t("dl"))}</button>
+      <p class="mut" style="text-align:center;margin-top:8px;font-size:12px">${esc(t("hold"))}</p>
+    `);
+    $("#cx").onclick = closeSheet;
+    CE.renderPreview($("#vbox"), rec, t);
+    $("#dlb").onclick = () => CE.downloadPNG(rec, t);
+  }
+
+  function openLegal(type) {
+    const isPl = st.lang === "pl";
+    const doc = isPl ? window.LEGAL_COPY.pl : window.LEGAL_COPY.en;
+    const title = type === "priv" ? doc.priv_t : type === "ref" ? doc.ref_t : doc.terms_t;
+    const paras = type === "priv" ? doc.priv : type === "ref" ? doc.ref : doc.terms;
+    const notice = (!isPl && st.lang !== "en" && window.LEGAL_NOTICE[st.lang])
+      ? `<div class="notice">${esc(window.LEGAL_NOTICE[st.lang])}</div>`
+      : "";
+    openSheet(`
+      <div class="mhead"><b>${esc(title)}</b><button class="x" id="lx">×</button></div>
+      ${notice}
+      <div class="legaltxt">${paras.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    `);
+    $("#lx").onclick = closeSheet;
+  }
+
+  function openBuyModal(tierId) {
+    const { nextBid, nextNum } = getStats();
+    const isCur = tierId === "custodian";
+    const ed = EDITIONS[tierId] || EDITIONS.standard;
+    const cOpts = COUNTRIES.map(c => `<option value="${c[0]}" ${c[0] === (st.my?.country || "PL") ? "selected" : ""}>${c[1]} ${c[2]}</option>`).join("");
+    openSheet(`
+      <div class="mhead"><b>${esc(isCur ? t("cn") : t("n" + ed.n))}</b><button class="x" id="bx">×</button></div>
+      <div class="fld"><label class="lbl">${esc(t("handle"))}</label><input id="f_h" maxlength="28" placeholder="@yourname" value="${esc(st.my?.handle || "")}"></div>
+      <div class="fld"><label class="lbl">${esc(t("country"))}</label><select id="f_c">${cOpts}</select></div>
+      <div class="fld"><label class="lbl">${esc(t("prof"))}</label><input id="f_u" placeholder="https://x.com" value="${esc(st.my?.url || "")}"></div>
+      ${isCur ? `
+        <div class="fld"><label class="lbl">USD ($)</label><input id="f_b" type="number" min="${nextBid}" step="1" value="${nextBid}" placeholder="${esc(t("bph").replace("{m}", nextBid))}"></div>
+        <div class="fld"><label class="lbl">${esc(t("mph"))}</label><input id="f_m" maxlength="140" placeholder="${esc(t("mph"))}"></div>
+      ` : ""}
+      <label class="agree"><input type="checkbox" id="f_ok"><span>${esc(t("agree"))}</span></label>
+      <button class="btn" id="f_go" disabled>${esc(t("pay"))} — $${isCur ? nextBid : ed.price}</button>
+    `);
+    $("#bx").onclick = closeSheet;
+    const ok = $("#f_ok"), go = $("#f_go"), bid = $("#f_b");
+    ok.onchange = () => { go.disabled = !ok.checked; };
+    if (bid) {
+      bid.oninput = () => {
+        const v = Math.max(nextBid, Math.floor(Number(bid.value) || nextBid));
+        go.textContent = t("pay") + " — $" + v;
+      };
+    }
+    go.onclick = async () => {
+      go.disabled = true;
+      let h = ($("#f_h").value || "").trim() || "@anonymous";
+      if (!h.startsWith("@")) h = "@" + h;
+      const country = $("#f_c").value || "US";
+      const url = cleanUrl($("#f_u").value);
+      const amount = isCur ? Math.max(nextBid, Math.floor(Number(bid.value) || nextBid)) : ed.price;
+      const manifesto = isCur ? ($("#f_m").value || "").trim().slice(0, 140) : "";
+      const pending = {
+        tier: isCur ? "custodian" : ed.id,
+        num: isCur ? 0 : nextNum,
+        handle: h,
+        country,
+        url,
+        amount,
+        manifesto
+      };
+      const link = CFG.PAYMENT_LINKS[pending.tier];
+      if (link) {
+        localStorage.setItem("1dn_pending", JSON.stringify(pending));
+        location.href = link;
+        return;
+      }
+      try {
+        const saved = await finalizePurchase(pending);
+        closeSheet();
+        st.page = "cert";
+        render();
+        openCertModal(saved);
+      } catch (e) {
+        alert(t("err"));
+        go.disabled = false;
+      }
+    };
+  }
+
+  async function finalizePurchase(pending) {
+    await loadDB();
+    const { cur, former, nextBid, nextNum } = getStats();
+    if (pending.tier === "custodian") {
+      if (Number(pending.amount) < nextBid) pending.amount = nextBid;
+      if (cur && cur.id && API && KEY) {
+        const exCode = "EX-" + String(former.length + 1).padStart(3, "0");
+        await fetch(API + "/rest/v1/certificates?id=eq." + encodeURIComponent(cur.id), {
+          method: "PATCH",
+          headers: { apikey: KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ tier: "former", ex_code: exCode })
+        });
+      }
+      pending.num = 0;
+    } else {
+      pending.num = nextNum;
+    }
+    let saved = { ...pending, created_at: new Date().toISOString() };
+    if (API && KEY) saved = await dbInsert(pending);
+    st.my = saved;
+    localStorage.setItem("1dn_my", JSON.stringify(saved));
+    await loadDB();
+    if (!st.records.length) st.records = [saved];
+    return saved;
+  }
+
+  function renderChrome() {
+    const langs = ["en", "pl", "es", "de", "fr", "pt", "zh", "ja", "hi", "ar"];
+    $("#ctrls").innerHTML = `
+      <select id="lsel" aria-label="Language">${langs.map(l => `<option value="${l}" ${l === st.lang ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select>
+      <button id="thbtn" aria-label="Theme">${st.th === "dark" ? "☀️" : "🌙"}</button>
+    `;
+    $("#lsel").onchange = e => {
+      st.lang = e.target.value;
+      localStorage.setItem("1dn_lang", st.lang);
+      applyTheme();
+      render();
+    };
+    $("#thbtn").onclick = () => {
+      st.th = st.th === "dark" ? "light" : "dark";
+      localStorage.setItem("1dn_th", st.th);
+      applyTheme();
+      render();
+    };
+    $("#homeLogo").onclick = () => {
+      st.page = "home";
+      window.scrollTo(0, 0);
+      render();
+    };
+
+    const doc = st.lang === "pl" ? window.LEGAL_COPY.pl : window.LEGAL_COPY.en;
+    $("#fl").innerHTML = `<a data-lg="terms">${esc(doc.terms_t)}</a> · <a data-lg="priv">${esc(doc.priv_t)}</a> · <a data-lg="ref">${esc(doc.ref_t)}</a>`;
+    document.querySelectorAll("[data-lg]").forEach(a => a.onclick = () => openLegal(a.dataset.lg));
+
+    const items = [
+      ["home", "∅", t("home")],
