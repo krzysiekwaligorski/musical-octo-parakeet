@@ -103,4 +103,284 @@ const I18N={
     sx:"I just acquired my Certificate of Nothing. Can you top it?",
     bph:"Your bid in $ (min. {m})",
     mh:"Zero packages. Zero hidden features. One Certificate.",
-    mb:"We ship no goods and promise no miracles. You purchase the pure concept of Nothing — and the sole proof is your official, numbered Certificate.",
+const LEGAL_NOTE={
+  es:"Aviso legal: Para transacciones internacionales prevalece la versión vinculante en inglés mostrada abajo.",
+  de:"Rechtlicher Hinweis: Für internationale Transaktionen ist die untenstehende englische Fassung maßgeblich.",
+  fr:"Mention légale : Pour les transactions internationales, la version anglaise ci-dessous fait foi.",
+  pt:"Aviso legal: Prevalece a versão vinculativa em inglês apresentada abaixo.",
+  zh:"法律声明：跨境交易以以下英文版本为准。",
+  ja:"法的通知：国際取引では以下の英語版が法的拘束力を有します。",
+  hi:"कानूनी सूचना: अंतरराष्ट्रीय लेनदेन के लिए नीचे दिया गया अंग्रेज़ी संस्करण बाध्यकारी है।",
+  ar:"إشعار قانوني: تسود النسخة الإنجليزية الملزمة أدناه."
+};
+
+const LEGAL={
+  en:{
+    t1:"Terms of Service",t2:"Privacy Policy (GDPR)",t3:"Refund Policy",
+    p1:[
+      "1. Merchant & Digital Product. 1 DOLLAR NOTHING (1dollarnothing.com) is operated by Wooly Krzysztof Waligórski, ul. Zachodnia 2a/2, 05-552 Wola Mrokowska, Poland (support@1dollarnothing.com). Payments are processed by Paddle.com Market Limited as Merchant of Record. We sell a conceptual digital collectible: a numbered PNG Certificate of Nothing.",
+      "2. No Physical Goods. Zero physical shipments, tokens, or investment rights are provided.",
+      "3. Editions & Curator (#0000000). Standard editions (#0000001–#1,000,000) are permanent ($1 Silver, $3 Gold, $5 Platinum). Position #0000000 (Curator of Nothing) is transferable to any buyer bidding at least +$1, moving the previous holder permanently to #EX-001…",
+      "4. EU Right of Withdrawal Waiver. By checking consent before checkout, you request immediate digital delivery and acknowledge losing your 14-day withdrawal right under Art. 16(m) of EU Directive 2011/83/EU once issued."
+    ],
+    p2:[
+      "1. Data Controller. Wooly Krzysztof Waligórski, ul. Zachodnia 2a/2, 05-552 Wola Mrokowska, Poland (support@1dollarnothing.com). Billing data is processed by Paddle.",
+      "2. Public Ledger Data. Only voluntary data (@handle, country, optional URL, manifesto, tier, amount, timestamp) is processed under Art. 6(1)(b) GDPR and stored on Supabase. Contact support@1dollarnothing.com for access or anonymization."
+    ],
+    p3:[
+      "1. Final Sale. Instant personalized digital certificates are non-refundable once generated.",
+      "2. Technical Errors. For verified technical issues or duplicate charges, contact support@1dollarnothing.com within 14 days."
+    ]
+  },
+  pl:{
+    t1:"Regulamin",t2:"Polityka Prywatności (RODO)",t3:"Polityka Zwrotów",
+    p1:[
+      "1. Sprzedawca i Produkt. Serwis 1 DOLLAR NOTHING (1dollarnothing.com) prowadzi Wooly Krzysztof Waligórski, ul. Zachodnia 2a/2, 05-552 Wola Mrokowska, Polska (support@1dollarnothing.com). Płatności obsługuje Paddle.com Market Limited (Merchant of Record). Przedmiotem sprzedaży jest cyfrowy, numerowany Certyfikat Niczego PNG.",
+      "2. Brak Towarów Fizycznych. Nabywca nie otrzymuje przesyłki fizycznej ani praw majątkowych.",
+      "3. Edycje i Kustosz (#0000000). Edycje #000001–#1 000 000 są stałe ($1 Srebrna, $3 Złota, $5 Platynowa). Miejsce #0000000 (Kustosz Niczego) jest przechodnie za min. +$1, a poprzednik trafia do Galerii jako #EX-001…",
+      "4. Utrata Prawa Odstąpienia. Zaznaczając zgodę przed płatnością, żądasz natychmiastowego dostarczenia treści cyfrowej i tracisz 14-dniowe prawo odstąpienia (art. 38 pkt 13 ustawy o prawach konsumenta / art. 16 lit. m Dyrektywy 2011/83/UE)."
+    ],
+    p2:[
+      "1. Administrator Danych. Wooly Krzysztof Waligórski, ul. Zachodnia 2a/2, 05-552 Wola Mrokowska, Polska (support@1dollarnothing.com). Płatności przetwarza Paddle.",
+      "2. Zakres Danych. Przetwarzamy dobrowolne dane rejestru (@nick, kraj, opcjonalny link, manifest, edycja, kwota, data) na podstawie art. 6 ust. 1 lit. b RODO w infrastrukturze Supabase. Kontakt RODO: support@1dollarnothing.com."
+    ],
+    p3:[
+      "1. Brak Zwrotów. Natychmiastowo generowane treści cyfrowe nie podlegają zwrotowi po wystawieniu.",
+      "2. Błędy Techniczne. W razie błędu technicznego lub podwójnej płatności napisz na support@1dollarnothing.com w ciągu 14 dni."
+    ]
+  }
+};
+
+const st={lang:localStorage.getItem("1dn_lang")||"en",th:localStorage.getItem("1dn_th")||"light",page:"home",q:"",records:[],my:JSON.parse(localStorage.getItem("1dn_my")||"null")};
+if(!I18N[st.lang])st.lang="en";
+
+const el=s=>document.querySelector(s);
+const t=k=>(I18N[st.lang]&&I18N[st.lang][k])||I18N.en[k]||k;
+const pad=n=>String(n).padStart(7,"0");
+const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const cInfo=c=>COUNTRIES.find(x=>x[0]===c)||["UN","🌐",c||"Global"];
+const serial=r=>r.tier==="custodian"?"#0000000":r.tier==="former"?("#"+(r.ex_code||"EX-001")):("#"+pad(r.num||1));
+const cleanUrl=u=>{if(!u)return"";u=u.trim();if(!/^https?:\/\//i.test(u))u="https://"+u;try{const p=new URL(u);return(p.protocol==="http:"||p.protocol==="https:")?p.href:"";}catch(e){return"";}};
+
+function applyTheme(){
+  document.documentElement.dataset.th=st.th;
+  document.documentElement.lang=st.lang;
+  document.documentElement.dir=st.lang==="ar"?"rtl":"ltr";
+}
+
+async function loadDB(){
+  try{
+    const r=await fetch(CFG.API+"/rest/v1/certificates?select=*&order=created_at.desc&limit=500",{headers:{apikey:CFG.KEY}});
+    if(r.ok){const d=await r.json();if(Array.isArray(d))st.records=d;}
+  }catch(e){}
+}
+
+function getStats(){
+  const std=st.records.filter(r=>r.tier!=="custodian"&&r.tier!=="former");
+  const cur=st.records.filter(r=>r.tier==="custodian").sort((a,b)=>(Number(b.amount)||0)-(Number(a.amount)||0))[0]||null;
+  const former=st.records.filter(r=>r.tier==="former");
+  const totalUsd=st.records.reduce((s,r)=>s+(Number(r.amount)||0),0);
+  const byC={};
+  st.records.forEach(r=>{const c=r.country||"PL";if(!byC[c])byC[c]={code:c,count:0,usd:0};byC[c].count++;byC[c].usd+=(Number(r.amount)||0);});
+  const countries=Object.values(byC).sort((a,b)=>b.usd-a.usd||b.count-a.count);
+  const top5=[...st.records].sort((a,b)=>(Number(b.amount)||0)-(Number(a.amount)||0)).slice(0,5);
+  const nextBid=cur?(Number(cur.amount)||0)+1:10;
+  const nextNum=Math.max(std.length,std.reduce((m,r)=>Math.max(m,Number(r.num)||0),0))+1;
+  return{std,cur,former,totalUsd,countries,top5,nextBid,nextNum};
+}
+
+function drawCert(canvas,rec){
+  const ctx=canvas.getContext("2d"),W=1080,H=1440;canvas.width=W;canvas.height=H;
+  const pal={
+    standard:{a:"#F4F6F8",b:"#D5DAE1",c:"#ECEFF3",r:"#7D8590",i:"#181A1E",s:"#4D535E",f:"#FFF",d:0},
+    collector:{a:"#FBF3DB",b:"#DFC070",c:"#F5E6B8",r:"#9C7824",i:"#221A08",s:"#614B18",f:"#FFFDF5",d:0},
+    archival:{a:"#EEF3F9",b:"#BEC9D6",c:"#E3EAF2",r:"#637285",i:"#111924",s:"#435266",f:"#FFF",d:0},
+    custodian:{a:"#F2F6FF",b:"#C7D7F5",c:"#EAE4FF",r:"#5B73B8",i:"#12182B",s:"#3E4C75",f:"#FFF",d:0},
+    former:{a:"#1C1D22",b:"#0B0C0E",c:"#16171B",r:"#6E737D",i:"#F2F3F5",s:"#9CA1AC",f:"#D6DBE3",d:1}
+  };
+  const tier=rec.tier||"standard",P=pal[tier]||pal.standard;
+  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,P.a);g.addColorStop(.45,P.b);g.addColorStop(.78,P.c);g.addColorStop(1,P.a);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const sh=ctx.createRadialGradient(W*.28,H*.2,40,W*.5,H*.5,W*.9);
+  sh.addColorStop(0,P.d?"rgba(255,255,255,.09)":"rgba(255,255,255,.68)");sh.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=sh;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.translate(W/2,H*.53);ctx.strokeStyle=P.d?"rgba(255,255,255,.045)":"rgba(0,0,0,.045)";ctx.lineWidth=1.5;
+  for(let i=0;i<36;i++){ctx.rotate(Math.PI/18);ctx.beginPath();ctx.ellipse(0,0,340,125,0,0,Math.PI*2);ctx.stroke();}
+  ctx.restore();
+  ctx.strokeStyle=P.r;ctx.lineWidth=4;ctx.strokeRect(46,46,W-92,H-92);ctx.lineWidth=1.5;ctx.strokeRect(64,64,W-128,H-128);
+  [[64,64],[W-64,64],[64,H-64],[W-64,H-64]].forEach(([x,y])=>{ctx.fillStyle=P.r;ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill();});
+  ctx.textAlign="center";ctx.fillStyle=P.s;ctx.font="700 22px Inter,sans-serif";ctx.fillText(CFG.DOMAIN,W/2,135);
+  const tk=tier==="custodian"?"t_cus":tier==="former"?"t_ex":tier==="collector"?"t_col":tier==="archival"?"t_arc":"t_std";
+  ctx.fillStyle=P.r;ctx.font="700 20px Inter,sans-serif";ctx.fillText("— "+t(tk)+" —",W/2,185);
+  const ny=350,nr=76;ctx.save();ctx.shadowColor=P.d?"rgba(0,0,0,.85)":"rgba(0,0,0,.24)";ctx.shadowBlur=18;ctx.shadowOffsetY=8;
+  ctx.strokeStyle=P.i;ctx.lineWidth=13;ctx.beginPath();ctx.arc(W/2,ny,nr,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(W/2-62,ny+68);ctx.lineTo(W/2+62,ny-68);ctx.stroke();ctx.restore();
+  ctx.strokeStyle=P.f;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(W/2-1.5,ny-1.5,nr,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle=P.i;ctx.font="400 54px Georgia,serif";
+  ctx.fillText(tier==="custodian"?t("c_cur"):tier==="former"?t("c_ex"):t("c_sub"),W/2,510);
+  ctx.fillStyle=P.s;ctx.font="700 32px Georgia,serif";ctx.fillText(serial(rec),W/2,572);
+  ctx.strokeStyle=P.r;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(220,618);ctx.lineTo(W-220,618);ctx.stroke();
+  const ci=cInfo(rec.country),hTxt=String(rec.handle||"@anonymous").slice(0,26);
+  ctx.fillStyle=P.i;ctx.font="700 52px Inter,sans-serif";ctx.fillText(ci[1]+"  "+hTxt,W/2,715);
+  ctx.fillStyle=P.s;ctx.font="600 24px Inter,sans-serif";ctx.fillText(ci[2].toUpperCase()+"  •  $"+Number(rec.amount||1)+" USD",W/2,772);
+  if(rec.manifesto){
+    ctx.fillStyle=P.i;ctx.font="italic 28px Georgia,serif";
+    const words=String(rec.manifesto).slice(0,140).split(/\s+/),lines=[];let cl="";
+    words.forEach(w=>{const test=cl?cl+" "+w:w;if(ctx.measureText(test).width>760){lines.push(cl);cl=w;}else cl=test;});
+    if(cl)lines.push(cl);
+    lines.slice(0,4).forEach((ln,idx)=>ctx.fillText((idx===0?"“":"")+ln+(idx===lines.length-1?"”":""),W/2,855+idx*40));
+  }else{ctx.fillStyle=P.s;ctx.font="italic 26px Georgia,serif";ctx.fillText("“"+t("mh")+"”",W/2,885);}
+  const sy=1145,sr=82;ctx.save();ctx.shadowColor=P.d?"rgba(0,0,0,.85)":"rgba(0,0,0,.28)";ctx.shadowBlur=22;ctx.shadowOffsetY=10;
+    }else{ctx.fillStyle=P.s;ctx.font="italic 26px Georgia,serif";ctx.fillText("“"+t("mh")+"”",W/2,885);}
+  const sy=1145,sr=82;ctx.save();ctx.shadowColor=P.d?"rgba(0,0,0,.85)":"rgba(0,0,0,.28)";ctx.shadowBlur=22;ctx.shadowOffsetY=10;
+  const sg=ctx.createRadialGradient(W/2-24,sy-24,10,W/2,sy,sr);sg.addColorStop(0,P.f);sg.addColorStop(.55,P.b);sg.addColorStop(1,P.r);
+  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(W/2,sy,sr,0,Math.PI*2);ctx.fill();ctx.restore();
+  ctx.strokeStyle=P.i;ctx.lineWidth=3;ctx.beginPath();ctx.arc(W/2,sy,sr-10,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle=P.i;ctx.font="700 26px Inter,sans-serif";ctx.fillText("∅",W/2,sy-6);ctx.font="700 15px Inter,sans-serif";ctx.fillText("VERIFIED",W/2,sy+24);
+  const dt=(rec.created_at?new Date(rec.created_at):new Date()).toISOString().slice(0,10);
+  ctx.fillStyle=P.s;ctx.font="600 20px Inter,sans-serif";ctx.fillText("ISSUED "+dt+" UTC  •  "+t("c_acq").toUpperCase(),W/2,1315);
+  const hs=String(rec.id||Math.abs((hTxt+dt).split("").reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0)).toString(16)).toUpperCase();
+  ctx.font="400 17px Inter,sans-serif";ctx.fillText("VERIFICATION ID: 1DN-"+hs,W/2,1352);
+}
+
+function showPreview(box,rec){
+  const c=document.createElement("canvas");drawCert(c,rec);
+  const img=document.createElement("img");img.className="certimg";img.alt="Certificate";img.src=c.toDataURL("image/png");
+  box.innerHTML="";box.appendChild(img);
+}
+
+function dlPNG(rec){
+  const c=document.createElement("canvas");drawCert(c,rec);
+  const fname="1DN-"+serial(rec).replace("#","")+".png";
+  c.toBlob(async blob=>{
+    if(!blob)return;
+    const f=new File([blob],fname,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:fname});return;}catch(e){}}
+    const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);
+  },"image/png");
+}
+
+function openSheet(h){el("#sheet").innerHTML=h;el("#ov").classList.add("show");}
+function closeSheet(){el("#ov").classList.remove("show");}
+el("#ov").onclick=e=>{if(e.target.id==="ov")closeSheet();};
+
+function openCert(rec){
+  openSheet('<div class="mhead"><b>'+esc(serial(rec))+'</b><button class="x" id="cx">×</button></div><div class="vault" id="vbox"></div><button class="btn" id="dlb">'+esc(t("dl"))+'</button><p class="mut" style="text-align:center;margin-top:8px;font-size:12px">'+esc(t("hold"))+'</p>');
+  el("#cx").onclick=closeSheet;showPreview(el("#vbox"),rec);el("#dlb").onclick=()=>dlPNG(rec);
+}
+
+function openLegal(k){
+  const isPl=st.lang==="pl",D=isPl?LEGAL.pl:LEGAL.en;
+  const title=k===2?D.t2:k===3?D.t3:D.t1,paras=k===2?D.p2:k===3?D.p3:D.p1;
+  const note=(!isPl&&st.lang!=="en"&&LEGAL_NOTE[st.lang])?'<div class="notice">'+esc(LEGAL_NOTE[st.lang])+'</div>':"";
+  openSheet('<div class="mhead"><b>'+esc(title)+'</b><button class="x" id="lx">×</button></div>'+note+'<div class="legaltxt">'+paras.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>');
+  el("#lx").onclick=closeSheet;
+}
+function openBuy(tier){
+  const {nextBid,nextNum}=getStats(),isCur=tier==="custodian";
+  const prices={standard:1,collector:3,archival:5},nums={standard:1,collector:3,archival:5};
+  const opts=COUNTRIES.map(c=>'<option value="'+c[0]+'"'+(c[0]===(st.my?.country||"PL")?" selected":"")+'>'+c[1]+' '+c[2]+'</option>').join("");
+  const curFields=isCur
+    ?'<div class="fld"><label class="lbl">USD ($)</label><input id="fb" type="number" min="'+nextBid+'" step="1" value="'+nextBid+'" placeholder="'+esc(t("bph").replace("{m}",nextBid))+'"></div><div class="fld"><label class="lbl">'+esc(t("mph"))+'</label><input id="fm" maxlength="140" placeholder="'+esc(t("mph"))+'"></div>'
+    :"";
+  openSheet(
+    '<div class="mhead"><b>'+esc(isCur?t("cn"):t("n"+nums[tier]))+'</b><button class="x" id="bx">×</button></div>'+
+    '<div class="fld"><label class="lbl">'+esc(t("handle"))+'</label><input id="fh" maxlength="28" placeholder="@yourname" value="'+esc(st.my?.handle||"")+'"></div>'+
+    '<div class="fld"><label class="lbl">'+esc(t("country"))+'</label><select id="fc">'+opts+'</select></div>'+
+    '<div class="fld"><label class="lbl">'+esc(t("prof"))+'</label><input id="fu" placeholder="https://x.com" value="'+esc(st.my?.url||"")+'"></div>'+
+    curFields+
+    '<label class="agree"><input type="checkbox" id="fok"><span>'+esc(t("agree"))+'</span></label>'+
+    '<button class="btn" id="fgo" disabled>'+esc(t("pay"))+' — $'+(isCur?nextBid:prices[tier])+'</button>'
+  );
+  el("#bx").onclick=closeSheet;
+  const ok=el("#fok"),go=el("#fgo"),bid=el("#fb");
+  ok.onchange=()=>{go.disabled=!ok.checked;};
+  if(bid)bid.oninput=()=>{go.textContent=t("pay")+" — $"+Math.max(nextBid,Math.floor(Number(bid.value)||nextBid));};
+  go.onclick=async()=>{
+    go.disabled=true;
+    let h=(el("#fh").value||"").trim()||"@anonymous";if(!h.startsWith("@"))h="@"+h;
+    const pending={tier,num:isCur?0:nextNum,handle:h,country:el("#fc").value||"PL",url:cleanUrl(el("#fu").value),amount:isCur?Math.max(nextBid,Math.floor(Number(bid.value)||nextBid)):prices[tier],manifesto:isCur?(el("#fm").value||"").trim().slice(0,140):""};
+    if(CFG.LINKS[tier]){localStorage.setItem("1dn_pending",JSON.stringify(pending));location.href=CFG.LINKS[tier];return;}
+    try{const saved=await finish(pending);closeSheet();st.page="cert";render();openCert(saved);}catch(e){alert(t("err"));go.disabled=false;}
+  };
+}
+
+async function finish(pending){
+  await loadDB();
+  const {cur,former,nextBid,nextNum}=getStats();
+  if(pending.tier==="custodian"){
+    if(Number(pending.amount)<nextBid)pending.amount=nextBid;
+    if(cur&&cur.id){
+      const exCode="EX-"+String(former.length+1).padStart(3,"0");
+      await fetch(CFG.API+"/rest/v1/certificates?id=eq."+encodeURIComponent(cur.id),{method:"PATCH",headers:{apikey:CFG.KEY,"Content-Type":"application/json"},body:JSON.stringify({tier:"former",ex_code:exCode})});
+    }
+    pending.num=0;
+  }else pending.num=nextNum;
+  let saved={...pending,created_at:new Date().toISOString()};
+  const r=await fetch(CFG.API+"/rest/v1/certificates",{method:"POST",headers:{apikey:CFG.KEY,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify(pending)});
+  if(!r.ok)throw new Error("DB");
+  const rows=await r.json();if(rows[0])saved=rows[0];
+  st.my=saved;localStorage.setItem("1dn_my",JSON.stringify(saved));
+  await loadDB();if(!st.records.length)st.records=[saved];
+  return saved;
+}
+
+function render(){
+  const langs=["en","pl","es","de","fr","pt","zh","ja","hi","ar"];
+  el("#ctrls").innerHTML='<select id="ls">'+langs.map(l=>'<option value="'+l+'"'+(l===st.lang?" selected":"")+'>'+l.toUpperCase()+'</option>').join("")+'</select><button id="tb">'+(st.th==="dark"?"☀️":"🌙")+'</button>';
+  el("#ls").onchange=e=>{st.lang=e.target.value;localStorage.setItem("1dn_lang",st.lang);applyTheme();render();};
+  el("#tb").onclick=()=>{st.th=st.th==="dark"?"light":"dark";localStorage.setItem("1dn_th",st.th);applyTheme();render();};
+  el("#homeLogo").onclick=()=>{st.page="home";window.scrollTo(0,0);render();};
+
+  const D=st.lang==="pl"?LEGAL.pl:LEGAL.en;
+  el("#fl").innerHTML='<a data-l="1">'+esc(D.t1)+'</a> · <a data-l="2">'+esc(D.t2)+'</a> · <a data-l="3">'+esc(D.t3)+'</a>';
+  document.querySelectorAll("[data-l]").forEach(a=>a.onclick=()=>openLegal(Number(a.dataset.l)));
+
+  const navs=[["home","∅",t("home")],["search","☰",t("search")],["rank","◈",t("rank")],["acq","+",t("acq")],["cert","▣",t("cert")]];
+  el("#nav").innerHTML=navs.map(([id,ic,lb])=>'<button class="'+(st.page===id?"on":"")+'" data-p="'+id+'"><i>'+ic+'</i>'+esc(lb)+'</button>').join("");
+  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{st.page=b.dataset.p;window.scrollTo(0,0);render();});
+
+  const {std,cur,former,totalUsd,countries,top5,nextBid}=getStats();
+  const left=Math.max(0,1000000-std.length),last=st.records[0];
+  const tick=last?(cInfo(last.country)[1]+' '+esc(last.handle)+' · '+serial(last)+' · $'+last.amount):esc(t("tk0"));
+  const back=st.page==="home"?"":'<button class="back" id="bk">← '+esc(t("back"))+'</button>';
+
+  const edCards=[["standard","sv",1,1],["collector","col",3,3],["archival","arc",5,5]].map(([id,cls,p,n])=>
+    '<button class="ed '+cls+'" data-b="'+id+'"><div><div class="nm">'+esc(t("n"+n))+'</div><small>'+esc(t("s"+n))+'</small></div><div class="n">$'+p+'</div><div class="ds">'+esc(t("d"+n))+'</div></button>'
+  ).join("");
+
+  if(st.page==="home"){
+    const ci=cur?cInfo(cur.country):null;
+    const curHtml=cur
+      ?'<div class="cust"><div class="flag">'+ci[1]+'</div><div><h2>'+(cur.url?'<a href="'+esc(cur.url)+'" target="_blank" rel="noopener">'+esc(cur.handle)+'</a>':esc(cur.handle))+'</h2><div class="mut">'+esc(ci[2])+' · $'+cur.amount+' · '+esc(t("next"))+': $'+nextBid+'</div></div></div>'+(cur.manifesto?'<div class="mf">“'+esc(cur.manifesto)+'”</div>':"")
+      :'<h2>'+esc(t("uncl"))+'</h2><p class="mut">'+esc(t("dc"))+'</p><div class="mut" style="margin-top:6px">'+esc(t("start"))+': <b>$10</b></div>';
+    const rulesHtml=["r1","r2","r3"].map(k=>{const p=t(k).split("|");return'<p><b>'+esc(p[0])+'</b> '+esc(p[1]||"")+'</p>';}).join("");
+    const chipsHtml=countries.length?'<div class="strip">'+countries.slice(0,14).map(c=>'<div class="chip"><span>'+cInfo(c.code)[1]+'</span><b>'+c.count+'</b></div>').join("")+'</div>':"";
+    const formerHtml=former.length?former.map((f,i)=>'<div class="row regitem" data-f="'+i+'"><div><b>#'+esc(f.ex_code||"EX-001")+'</b> '+cInfo(f.country)[1]+' '+esc(f.handle)+'</div><div class="mut">$'+f.amount+'</div></div>').join(""):'<p class="mut" style="margin-top:8px">'+esc(t("gx"))+'</p>';
+
+    el("#main").innerHTML=
+      '<div class="tick">'+tick+'</div>'+
+      '<div class="card plat"><div class="lbl">'+esc(t("cur"))+' · #0000000</div>'+curHtml+'<button class="btn plbtn" id="bc">'+esc(t("btn"))+'</button><div class="rules"><b>'+esc(t("rh"))+'</b>'+rulesHtml+'</div></div>'+
+      '<div class="grid3"><div class="stat"><div class="n">$'+totalUsd.toLocaleString()+'</div><small>'+esc(t("k1"))+'</small></div><div class="stat"><div class="n">'+left.toLocaleString()+'</div><small>'+esc(t("k2"))+'</small></div><div class="stat"><div class="n">'+countries.length+'</div><small>'+esc(t("k3"))+'</small></div></div>'+
+      '<div class="grid3">'+edCards+'</div>'+
+      '<div class="card man"><h2>'+esc(t("mh"))+'</h2><p class="mut">'+esc(t("mb"))+'</p>'+chipsHtml+'</div>'+
+      '<div class="card obs"><div class="lbl">'+esc(t("form"))+'</div>'+formerHtml+'</div>';
+    document.querySelectorAll("[data-f]").forEach(e=>e.onclick=()=>openCert(former[Number(e.dataset.f)]));
+  }else if(st.page==="search"){
+    const q=st.q.trim().toLowerCase(),list=st.records.filter(r=>!q||(r.handle||"").toLowerCase().includes(q)||serial(r).toLowerCase().includes(q));
+    const listHtml=list.length?list.slice(0,80).map((r,i)=>'<div class="row regitem" data-r="'+i+'"><div><b>'+esc(serial(r))+'</b> '+cInfo(r.country)[1]+' '+esc(r.handle)+'</div><div class="mut">$'+r.amount+'</div></div>').join(""):'<p class="mut" style="margin-top:12px">'+esc(t("nores"))+'</p>';
+    el("#main").innerHTML=back+'<div class="card"><div class="lbl">'+esc(t("reg_h"))+'</div><p class="mut" style="margin:4px 0 10px">'+esc(t("reg_sub"))+'</p><input id="sq" placeholder="'+esc(t("sph"))+'" value="'+esc(st.q)+'"><div style="margin-top:10px">'+listHtml+'</div></div>';
+    el("#sq").oninput=e=>{st.q=e.target.value;render();const inp=el("#sq");inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);};
+    document.querySelectorAll("[data-r]").forEach(e=>e.onclick=()=>openCert(list[Number(e.dataset.r)]));
+  }else if(st.page==="rank"){
+    const topHtml=top5.length?top5.map((r,i)=>'<div class="row regitem" data-t="'+i+'"><div><b>#'+(i+1)+'</b> '+cInfo(r.country)[1]+' '+esc(r.handle)+'</div><div><b>$'+r.amount+'</b></div></div>').join(""):'<p class="mut" style="margin-top:8px">'+esc(t("nores"))+'</p>';
+    const cHtml=countries.length?countries.map((c,i)=>{const ci=cInfo(c.code);return'<div class="row"><div><b>#'+(i+1)+'</b> '+ci[1]+' '+esc(ci[2])+'</div><div class="mut">'+c.count+' · $'+c.usd+'</div></div>';}).join(""):'<p class="mut" style="margin-top:8px">'+esc(t("nores"))+'</p>';
+    el("#main").innerHTML=back+'<div class="card"><div class="lbl">'+esc(t("cl"))+'</div>'+topHtml+'</div><div class="card"><div class="lbl">'+esc(t("ranks"))+'</div>'+cHtml+'</div>';
+    document.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>openCert(top5[Number(e.dataset.t)]));
+  }else if(st.page==="acq"){
+    el("#main").innerHTML=back+'<div class="card plat"><div class="lbl">'+esc(t("cn"))+'</div><h2>'+esc(t("cs"))+'</h2><p class="mut">'+esc(t("dc"))+'</p><button class="btn plbtn" id="bc">'+esc(t("btn"))+' ($'+nextBid+')</button></div><div class="grid3">'+edCards+'</div>';
+  }else if(st.page==="cert"){
+    const su=encodeURIComponent(location.origin+location.pathname),stx=encodeURIComponent(t("sx"));
+    const certHtml=st.my
+
